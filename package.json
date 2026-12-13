@@ -1,0 +1,9 @@
+{
+  "name": "dogabilge-ai-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DoğaBilge AI A.Ş. — Doğa, Eğitim ve Yapay Zeka Web Platformu",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

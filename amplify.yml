@@ -1,6 +1,9 @@
 version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        - echo "Statik site derlemesi baslatiliyor..."
     build:
       commands:
         - rm -rf dist
