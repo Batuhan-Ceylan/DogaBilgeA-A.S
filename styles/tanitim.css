@@ -1,0 +1,354 @@
+/* ==========================================================================
+   DoğaBilge AI A.Ş. — Tanıtım (Üretilen Ürünler Vitrini) Stylesheet
+   Themes: Light ("Doğa Aydınlık") & Dark ("Gece Ormanı")
+   Palette: Deep Pine (--db-emerald), Anatolian Terracotta (--db-clay), Linen-Sage
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Showcase Navbar & Hero
+   -------------------------------------------------------------------------- */
+
+#showcaseNavbar {
+  background-color: var(--db-navbar-bg) !important;
+  border-color: var(--db-border) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+#showcaseNavbar .navbar-brand {
+  color: var(--db-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#showcaseNavbar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#showcaseNavbar .nav-link {
+  color: var(--db-text-muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #showcaseNavbar .navbar-brand {
+    font-size: 1.02rem;
+  }
+  #showcaseNavbar .nav-link {
+    font-size: 0.8rem;
+    padding: 0.34rem 0.42rem;
+  }
+  #showcaseNavbar .btn-sm {
+    font-size: 0.78rem;
+    padding: 0.34rem 0.6rem;
+  }
+}
+
+#showcaseNavbar .nav-link:hover {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+#showcaseNavbar .nav-link.active {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.22);
+}
+
+:is(html.dark, [data-theme="dark"]) #showcaseNavbar .navbar-toggler {
+  border-color: var(--db-border-strong);
+  color: var(--db-text);
+}
+
+:is(html.dark, [data-theme="dark"]) #showcaseNavbar .navbar-toggler-icon {
+  filter: invert(1) brightness(1.3);
+}
+
+.showcase-hero {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, transparent 100%);
+  border-color: var(--db-border) !important;
+  isolation: isolate;
+}
+
+:is(html.dark, [data-theme="dark"]) .showcase-hero {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Asymmetric Field-Notebook Cards & Spotlight Sheen
+   -------------------------------------------------------------------------- */
+
+.showcase-trust-card,
+.showcase-card,
+.showcase-stage-card {
+  position: relative;
+  border-radius: 1.5rem 0.55rem 1.5rem 1.2rem !important;
+}
+
+.showcase-trust-card::after,
+.showcase-card::after,
+.showcase-stage-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-right: 1.5px solid var(--db-clay);
+  border-bottom: 1.5px solid var(--db-clay);
+  border-bottom-right-radius: 0.35rem;
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.showcase-trust-card:hover::after,
+.showcase-card:hover::after,
+.showcase-stage-card:hover::after {
+  opacity: 0.85;
+  transform: translate(1px, 1px);
+}
+
+.showcase-card,
+.showcase-stage-card {
+  background-image: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.1),
+    transparent 70%
+  );
+}
+
+:is(html.dark, [data-theme="dark"]) .showcase-card,
+:is(html.dark, [data-theme="dark"]) .showcase-stage-card {
+  background-image: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 211, 153, 0.14),
+    transparent 70%
+  );
+}
+
+.showcase-trust-card:hover,
+.showcase-card:hover,
+.showcase-stage-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Showcase Filter Pills & Product Image Stage
+   -------------------------------------------------------------------------- */
+
+[data-showcase-cat] {
+  transition: all 0.18s ease;
+}
+
+[data-showcase-cat].active {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.5);
+}
+
+.showcase-img-wrap {
+  aspect-ratio: 16 / 10;
+  background-color: var(--db-surface-subtle);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.showcase-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  pointer-events: none;
+  z-index: 1;
+  border-top: 1px dashed rgba(194, 89, 63, 0.3);
+  border-right: 1px dashed rgba(194, 89, 63, 0.3);
+  border-top-right-radius: 0.35rem;
+}
+
+.showcase-img {
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-card:hover .showcase-img {
+  transform: scale(1.05);
+}
+
+.showcase-img-badges {
+  z-index: 2;
+}
+
+.showcase-index-pill {
+  background-color: var(--db-clay);
+  color: #ffffff;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.72rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.showcase-copy-block {
+  border-left: 2px solid var(--db-border-strong);
+  padding-left: 0.85rem;
+}
+
+.showcase-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 0.9rem;
+  background-color: var(--db-surface-subtle);
+  border: 1px solid var(--db-border);
+  font-size: 0.9rem;
+  color: var(--db-text-muted);
+}
+
+.showcase-card [style*="font-size: 0.72rem"] {
+  font-size: 0.84rem !important;
+}
+
+.showcase-story-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  line-height: 1.42;
+}
+
+.showcase-story-list li i {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.showcase-card .border-top,
+.showcase-stage-card .border-top {
+  border-color: var(--db-border) !important;
+}
+
+.showcase-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3-Stage Production Story (#uretim-hikayesi) & Field Scenarios (#saha-senaryolari)
+   -------------------------------------------------------------------------- */
+
+.showcase-story-section,
+.showcase-scenarios-section {
+  background-color: var(--db-bg-band);
+  border-color: var(--db-border) !important;
+}
+
+.showcase-stage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--db-emerald-bright), var(--db-clay), var(--db-solar));
+  opacity: 0.75;
+}
+
+/* Tech Badges, Box Contents & Modal Meta Strip */
+.showcase-tech-badges,
+#showcaseModalMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.showcase-tech-badges .badge,
+#showcaseModalMeta .badge {
+  background-color: var(--db-surface-subtle) !important;
+  color: var(--db-text) !important;
+  border: 1px solid var(--db-border) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.36rem 0.72rem;
+}
+
+.showcase-box-contents {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  background-color: var(--db-clay-soft);
+  border: 1px solid rgba(194, 89, 63, 0.24);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--db-text);
+  margin-bottom: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Comparison Table (#karsilastirma) & Lightbox Modal (#showcaseDetailModal)
+   -------------------------------------------------------------------------- */
+
+.showcase-compare-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--db-text);
+  --bs-table-border-color: var(--db-border);
+  --bs-table-hover-bg: rgba(16, 185, 129, 0.08);
+  --bs-table-hover-color: var(--db-text);
+  font-size: 0.95rem;
+}
+
+.showcase-compare-table thead th {
+  background-color: var(--db-surface-subtle);
+  color: var(--db-heading);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1rem 1.05rem;
+  border-bottom: 1.5px solid var(--db-border-strong);
+  white-space: nowrap;
+}
+
+.showcase-compare-table tbody td {
+  padding: 0.95rem 1.05rem;
+  color: var(--db-text-muted);
+  vertical-align: middle;
+}
+
+.showcase-compare-table tbody td:first-child {
+  color: var(--db-heading);
+}
+
+:is(html.dark, [data-theme="dark"]) .showcase-compare-table {
+  --bs-table-hover-bg: rgba(52, 211, 153, 0.11);
+}
+
+.showcase-modal-img-frame {
+  aspect-ratio: 16 / 10;
+  background-color: var(--db-surface-subtle);
+  border-color: var(--db-border) !important;
+  border-radius: 1.2rem 0.45rem 1.2rem 0.95rem !important;
+}
+
+#showcaseModalImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#showcaseModalPrice {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  #showcaseNavbar .navbar-brand small {
+    font-size: 0.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-img {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DoğaBilge AI A.Ş. Resmi Mağazası — Akıllı orman ve tarım sensörleri, STEM ekoloji eğitim kitleri, güneş enerjili saha donanımları ve sürdürülebilirlik yazılımları.">
+  <title>DoğaBilge AI A.Ş. Mağaza — Eko-Teknoloji &amp; Akıllı Eğitim Ürünleri</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d2e'/%3E%3Cpath d='M32 12c-8 10-16 18-16 27a16 16 0 0 0 32 0c0-9-8-17-16-27z' fill='%2310b981'/%3E%3Cpath d='M32 24v24M32 34l6-5M32 40l-6-5' stroke='%23f6f8f5' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0f3d2e',
+            nightForest: '#07140f',
+            emeraldGlow: '#10b981',
+            moss: '#34d399',
+            sand: '#f3f6f1',
+            solar: '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom, Store & Chatbot Stylesheets -->
+  <link rel="stylesheet" href="./styles/custom.css">
+  <link rel="stylesheet" href="./styles/store.css">
+  <link rel="stylesheet" href="./styles/chatbot.css">
+</head>
+<body class="bg-sand text-slate-900 dark:bg-nightForest dark:text-emerald-50 antialiased selection:bg-emerald-500/20">
+
+  <!-- Üst Ticari Duyuru Şeridi -->
+  <div class="store-announcement-bar py-2 border-bottom text-center small">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2 gap-md-4">
+      <span class="fw-semibold">
+        <i class="bi bi-building-check text-emeraldGlow me-1" aria-hidden="true"></i>
+        DoğaBilge AI A.Ş. Resmi Satış Platformu
+      </span>
+      <span class="text-body-secondary d-none d-sm-inline">|</span>
+      <span>1.500 TL üzeri siparişlerde <strong>Ücretsiz Kargo</strong> &amp; <strong>Okul/Kurum Faturası</strong></span>
+      <span class="text-body-secondary d-none d-md-inline">|</span>
+      <span class="d-inline-flex align-items-center gap-2">
+        <span>%15 İndirim Kodu: <strong class="store-coupon-highlight">DOGA15</strong></span>
+        <button id="copyCouponBtn" type="button" class="btn btn-sm btn-outline-success rounded-pill py-0 px-2 fw-semibold">
+          <i class="bi bi-clipboard me-1" aria-hidden="true"></i>Kopyala
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <!-- Mağaza Navigasyon Çubuğu -->
+  <header>
+    <nav id="storeNavbar" class="navbar navbar-expand-lg sticky-top border-bottom backdrop-blur-md">
+      <div class="container py-2 gap-2">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-decoration-none me-lg-3" href="./index.html">
+          <span class="brand-badge d-inline-flex align-items-center justify-content-center rounded-3 p-2 bg-emerald-500/15 text-emerald-600 dark:text-moss">
+            <i class="bi bi-tree-fill fs-5" aria-hidden="true"></i>
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="tracking-tight">DoğaBilge <span class="text-emeraldGlow">AI</span></span>
+            <small class="text-body-secondary fw-semibold" style="font-size: 0.78rem;">A.Ş. • EKO-TECH MAĞAZA</small>
+          </span>
+        </a>
+
+        <!-- Sağ Aksiyon Düğmeleri -->
+        <div class="d-flex align-items-center gap-2 order-lg-4 ms-auto ms-lg-0">
+          <button
+            id="storeThemeToggleBtn"
+            type="button"
+            class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 rounded-pill px-3"
+            aria-label="Temayı değiştir"
+          >
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+            <span class="d-none d-xl-inline">Gece Modu</span>
+          </button>
+
+          <button
+            id="openFavsBtn"
+            type="button"
+            class="btn btn-outline-secondary btn-sm position-relative rounded-pill px-3 d-inline-flex align-items-center gap-1"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#favsOffcanvas"
+            aria-controls="favsOffcanvas"
+            aria-label="Favorilerim"
+          >
+            <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i>
+            <span class="d-none d-md-inline">Favoriler</span>
+            <span id="favCountBadge" class="badge rounded-pill text-bg-secondary">0</span>
+          </button>
+
+          <button
+            id="openCartBtn"
+            type="button"
+            class="btn btn-success btn-sm position-relative rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-2"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartOffcanvas"
+            aria-controls="cartOffcanvas"
+            aria-label="Sepetim"
+          >
+            <i class="bi bi-bag-check-fill" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Sepetim</span>
+            <span id="cartCountBadge" class="badge rounded-pill text-bg-light text-dark">0</span>
+          </button>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#storeNavCollapse"
+            aria-controls="storeNavCollapse"
+            aria-expanded="false"
+            aria-label="Mağaza menüsünü aç veya kapat"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Arama ve Sayfa Linkleri -->
+        <div class="collapse navbar-collapse order-lg-2 gap-lg-3" id="storeNavCollapse">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html">Ana Sayfa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./tanitim.html">Tanıtım</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active fw-semibold" href="#storeCatalog">Ürünler</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kurumsalPaketler">Kurumsal Paketler</a>
+            </li>
+          </ul>
+
+          <form id="storeSearchForm" class="d-flex flex-grow-1 max-w-md my-2 my-lg-0" role="search">
+            <div class="input-group input-group-sm store-search-group">
+              <input
+                id="storeSearchInput"
+                type="search"
+                class="form-control rounded-start-pill ps-3"
+                placeholder="Sensör, STEM kiti, güneş modülü veya lisans ara..."
+                aria-label="Mağazada ürün ara"
+              >
+              <button
+                id="storeSearchBtn"
+                type="submit"
+                class="btn btn-success rounded-end-pill px-3 fw-semibold"
+                aria-label="Ara"
+              >
+                <i class="bi bi-search" aria-hidden="true"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Ticari Kampanya ve Güven Alanı -->
+    <section id="storeHero" class="store-hero-section py-4 py-lg-5 border-bottom position-relative overflow-hidden">
+      <div class="hero-topography" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/25 dark:border-emerald-400/30 shadow-sm backdrop-blur-sm mb-3">
+              <i class="bi bi-patch-check-fill text-emeraldGlow" aria-hidden="true"></i>
+              <span class="small fw-semibold">DoğaBilge AI A.Ş. • 12 Ürünlük Ankara Ar-Ge &amp; Eskişehir Üretim Kataloğu</span>
+            </div>
+            <h1 class="h2 display-6 fw-bold mb-2 tracking-tight">
+              Sahada Çalışan Sensörler, Sınıfta Kullanılan <span class="hero-gradient-text">Eğitim Setleri</span>
+            </h1>
+            <p class="text-body-secondary mb-0">
+              Eskişehir'deki güneş enerjili tesisimizde ürettiğimiz saha sensörlerini, okul deney setlerini ve kurumlara özel karbon analiz lisanslarını doğrudan üreticiden sipariş edebilirsiniz.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="row g-2 g-sm-3">
+              <div class="col-6">
+                <div class="store-trust-badge card border-0 shadow-sm rounded-4 p-3 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+                  <div class="d-flex align-items-center gap-2 fw-semibold small mb-1">
+                    <i class="bi bi-truck text-emeraldGlow fs-5" aria-hidden="true"></i>
+                    <span>Ücretsiz Kargo</span>
+                  </div>
+                  <p class="text-body-secondary mb-0" style="font-size: 0.875rem;">1.500 TL üzeri tüm Türkiye teslimatlarında ücretsiz.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="store-trust-badge card border-0 shadow-sm rounded-4 p-3 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+                  <div class="d-flex align-items-center gap-2 fw-semibold small mb-1">
+                    <i class="bi bi-receipt-cutoff text-solar fs-5" aria-hidden="true"></i>
+                    <span>Kurumsal Fatura</span>
+                  </div>
+                  <p class="text-body-secondary mb-0" style="font-size: 0.875rem;">Okul, belediye ve şirket alımlarına tam e-Fatura.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="store-trust-badge card border-0 shadow-sm rounded-4 p-3 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+                  <div class="d-flex align-items-center gap-2 fw-semibold small mb-1">
+                    <i class="bi bi-shield-fill-check text-info fs-5" aria-hidden="true"></i>
+                    <span>2 Yıl Garanti</span>
+                  </div>
+                  <p class="text-body-secondary mb-0" style="font-size: 0.875rem;">Donanımlarda birebir teknik destek ve değişim.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="store-trust-badge card border-0 shadow-sm rounded-4 p-3 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+                  <div class="d-flex align-items-center gap-2 fw-semibold small mb-1">
+                    <i class="bi bi-award-fill text-moss fs-5" aria-hidden="true"></i>
+                    <span>Eko Sertifika</span>
+                  </div>
+                  <p class="text-body-secondary mb-0" style="font-size: 0.875rem;">Geri dönüştürülebilir gövde ve düşük karbonlu üretim.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pazaryeri Kataloğu: Sol Filtre + Sağ Ürün Grid -->
+    <section id="storeCatalog" class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Filtre Paneli (Masaüstünde Sabit Sidebar, Mobilde Offcanvas) -->
+          <aside class="col-lg-3">
+            <div
+              class="offcanvas-lg offcanvas-start store-filter-sidebar rounded-4"
+              tabindex="-1"
+              id="storeFilterPanel"
+              aria-labelledby="storeFilterPanelLabel"
+            >
+              <div class="offcanvas-header border-bottom d-lg-none">
+                <h2 class="offcanvas-title h5 fw-bold" id="storeFilterPanelLabel">
+                  <i class="bi bi-funnel-fill text-emeraldGlow me-2" aria-hidden="true"></i>Filtreler
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#storeFilterPanel" aria-label="Filtreleri kapat"></button>
+              </div>
+
+              <div class="offcanvas-body d-block p-3 p-lg-4">
+                <div class="d-none d-lg-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <h2 class="h6 fw-bold mb-0">
+                    <i class="bi bi-sliders2 text-emeraldGlow me-2" aria-hidden="true"></i>Katalog Filtreleri
+                  </h2>
+                </div>
+
+                <!-- Kategoriler -->
+                <div class="mb-4">
+                  <h3 class="small fw-bold text-uppercase text-body-secondary mb-2">Kategoriler</h3>
+                  <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-sm btn-success text-start rounded-3 fw-semibold active" data-store-cat="all">
+                      <i class="bi bi-grid-fill me-2" aria-hidden="true"></i>Tüm Ürünler
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-start rounded-3" data-store-cat="sensor">
+                      <i class="bi bi-broadcast me-2" aria-hidden="true"></i>Akıllı Sensörler
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-start rounded-3" data-store-cat="egitim">
+                      <i class="bi bi-mortarboard me-2" aria-hidden="true"></i>STEM &amp; Eğitim Kitleri
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-start rounded-3" data-store-cat="enerji">
+                      <i class="bi bi-sun me-2" aria-hidden="true"></i>Yeşil Enerji
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-start rounded-3" data-store-cat="yazilim">
+                      <i class="bi bi-cpu me-2" aria-hidden="true"></i>YZ Yazılım &amp; Lisans
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Maksimum Fiyat -->
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="priceMaxRange" class="small fw-bold text-uppercase text-body-secondary mb-0">Maks. Fiyat</label>
+                    <span id="priceMaxLabel" class="badge text-bg-success rounded-pill">25.000 TL</span>
+                  </div>
+                  <input type="range" class="form-range" id="priceMaxRange" min="500" max="25000" step="250" value="25000">
+                  <div class="d-flex justify-content-between text-body-secondary" style="font-size: 0.85rem;">
+                    <span>500 TL</span>
+                    <span>25.000 TL</span>
+                  </div>
+                </div>
+
+                <!-- Minimum Değerlendirme -->
+                <div class="mb-4">
+                  <h3 class="small fw-bold text-uppercase text-body-secondary mb-2">Müşteri Puanı</h3>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-success rounded-pill active" data-min-rating="0">Tümü</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-min-rating="4">
+                      <i class="bi bi-star-fill text-solar me-1" aria-hidden="true"></i>4.0+
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-min-rating="4.5">
+                      <i class="bi bi-star-fill text-solar me-1" aria-hidden="true"></i>4.5+
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Avantaj Seçenekleri -->
+                <div class="mb-4">
+                  <h3 class="small fw-bold text-uppercase text-body-secondary mb-2">Avantajlar</h3>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="filterFreeShip">
+                    <label class="form-check-label small" for="filterFreeShip">
+                      Ücretsiz Kargo
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="filterEcoCert">
+                    <label class="form-check-label small" for="filterEcoCert">
+                      Eko Sertifikalı Ürün
+                    </label>
+                  </div>
+                </div>
+
+                <button id="resetStoreFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm w-100 rounded-pill">
+                  <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Filtreleri Temizle
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Sağ Katalog Alanı -->
+          <div class="col-lg-9">
+            <!-- Araç Çubuğu -->
+            <div class="store-toolbar card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                  <button
+                    id="openMobileFilterBtn"
+                    type="button"
+                    class="btn btn-outline-success btn-sm rounded-pill d-lg-none"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#storeFilterPanel"
+                    aria-controls="storeFilterPanel"
+                  >
+                    <i class="bi bi-funnel me-1" aria-hidden="true"></i>Filtrele
+                  </button>
+                  <span id="storeResultCount" class="small fw-semibold text-body-secondary">Ürünler yükleniyor...</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                  <label for="storeSortSelect" class="small text-body-secondary mb-0 d-none d-sm-inline">Sırala:</label>
+                  <select id="storeSortSelect" class="form-select form-select-sm rounded-pill" style="min-width: 11.5rem;" aria-label="Ürün sıralama ölçütü">
+                    <option value="featured">Önerilen Sıralama</option>
+                    <option value="price-asc">En Düşük Fiyat</option>
+                    <option value="price-desc">En Yüksek Fiyat</option>
+                    <option value="rating-desc">En Yüksek Puan</option>
+                    <option value="bestseller">Çok Satanlar</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Aktif Filtre Etiketleri -->
+              <div id="activeFilterChips" class="d-flex flex-wrap gap-2 mt-2 empty:hidden"></div>
+            </div>
+
+            <!-- Boş Durum Kutusu -->
+            <div id="storeEmptyState" class="card border-0 shadow-sm rounded-4 p-5 text-center d-none bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md" role="status">
+              <i class="bi bi-box-seam fs-1 text-body-secondary mb-2" aria-hidden="true"></i>
+              <h2 class="h5 fw-bold mb-1">Aradığınız kriterlere uygun ürün bulunamadı</h2>
+              <p class="text-body-secondary small mb-3">Fiyat aralığını genişletebilir veya aktif filtreleri sıfırlayabilirsiniz.</p>
+              <div>
+                <button id="emptyResetBtn" type="button" class="btn btn-success btn-sm rounded-pill px-4">
+                  Tüm Ürünleri Göster
+                </button>
+              </div>
+            </div>
+
+            <!-- Ürün Kartları Izgarası (store.js tarafından doldurulur) -->
+            <div id="storeProductGrid" class="row g-3 g-md-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kurumsal & B2B Paketler Bölümü -->
+    <section id="kurumsalPaketler" class="py-5 border-top">
+      <div class="container py-2">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <div class="editorial-kicker justify-content-center">
+            <span class="editorial-kicker-num">B2B</span>
+            <span>Kurumsal Tedarik</span>
+            <span class="editorial-kicker-rule" aria-hidden="true"></span>
+          </div>
+          <h2 class="fw-bold mb-2">Kurumlara Özel DoğaBilge AI Paketleri</h2>
+          <p class="text-body-secondary mb-0">Okullar, belediyeler ve üniversite laboratuvarları için kurulumu, eğitimi ve teknik desteği içinde gelen toplu paketler.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card store-b2b-card border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-warning">Okullar İçin</span>
+                  <i class="bi bi-backpack2-fill fs-3 text-solar" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Okul Eko-Lab Paketi</h3>
+                <p class="small text-body-secondary mb-3">20 öğrencilik sınıf seti: EkoSınıf STEM kitleri, öğretmen müfredatı ve 1 yıllık okul karbon panosu.</p>
+                <ul class="list-unstyled small text-body-secondary d-flex flex-column gap-2 mb-4">
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>10x EkoSınıf Arduino+YZ Kiti &amp; yedek sensör kutusu</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>Öğretmen hizmetiçi video eğitimi &amp; canlı kurulum desteği</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>MEB uyumlu proje değerlendirme rubriği ve çalışma kağıtları</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>2 yıl birebir donanım garantisi ve 5 iş gününde teslimat</li>
+                </ul>
+              </div>
+              <div class="b2b-price-action d-flex align-items-center justify-content-between gap-3 pt-3 border-top">
+                <div class="b2b-price-box">
+                  <span class="b2b-price-label d-block small text-body-secondary">Tahmini Kurumsal Fiyat</span>
+                  <strong class="b2b-price-value fs-5 fw-bold">48.500 TL + KDV</strong>
+                </div>
+                <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold flex-shrink-0" data-request-quote="Okul Eko-Lab Paketi" data-quote-price="48.500 TL + KDV">
+                  Teklif Al
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card store-b2b-card border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-success">Belediyeler İçin</span>
+                  <i class="bi bi-tree-fill fs-3 text-emeraldGlow" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Belediye Akıllı Orman Paketi</h3>
+                <p class="small text-body-secondary mb-3">Kent ormanları ve parklar için güneş enerjili yangın-akustik sensör ağı ve merkezi uyarı yazılımı.</p>
+                <ul class="list-unstyled small text-body-secondary d-flex flex-column gap-2 mb-4">
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>15x Solar AI Orman Sensör Düğümü (IP67 kasa)</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>LoRaWAN ağ geçidi + anlık SMS ve itfaiye harita uyarısı</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>Belediye saha ekibi için 1 günlük yerinde kurulum eğitimi</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>2 yıl yerinde bakım, batarya ve sensör kalibrasyon garantisi</li>
+                </ul>
+              </div>
+              <div class="b2b-price-action d-flex align-items-center justify-content-between gap-3 pt-3 border-top">
+                <div class="b2b-price-box">
+                  <span class="b2b-price-label d-block small text-body-secondary">Tahmini Kurumsal Fiyat</span>
+                  <strong class="b2b-price-value fs-5 fw-bold">142.000 TL + KDV</strong>
+                </div>
+                <button type="button" class="btn btn-success rounded-pill px-4 fw-semibold flex-shrink-0" data-request-quote="Belediye Akıllı Orman Paketi" data-quote-price="142.000 TL + KDV">
+                  Teklif Al
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card store-b2b-card border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-info">Üniversiteler İçin</span>
+                  <i class="bi bi-mortarboard-fill fs-3 text-info" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Üniversite YZ Araştırma Lisansı</h3>
+                <p class="small text-body-secondary mb-3">Akademik laboratuvarlar için ham ekosistem akustik/görüntü veri setleri ve API erişim paketi.</p>
+                <ul class="list-unstyled small text-body-secondary d-flex flex-column gap-2 mb-4">
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>Sınırsız araştırmacı koltuğu &amp; yüksek hızlı API anahtarı</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>TinyML model sıkıştırma şablonları ve Python SDK</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>Araştırma grubu için 6 saatlik çevrimiçi teknik çalıştay</li>
+                  <li><i class="bi bi-check2-circle text-emeraldGlow me-2" aria-hidden="true"></i>Ortak TÜBİTAK / AB proje danışmanlığı ve 7/24 SLA destek</li>
+                </ul>
+              </div>
+              <div class="b2b-price-action d-flex align-items-center justify-content-between gap-3 pt-3 border-top">
+                <div class="b2b-price-box">
+                  <span class="b2b-price-label d-block small text-body-secondary">Yıllık Kurumsal Lisans</span>
+                  <strong class="b2b-price-value fs-5 fw-bold">74.900 TL / Yıl</strong>
+                </div>
+                <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold flex-shrink-0" data-request-quote="Üniversite YZ Araştırma Lisansı" data-quote-price="74.900 TL / Yıl">
+                  Teklif Al
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ticari Alt Bilgi (Footer) -->
+  <footer class="border-top py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+          <div class="d-flex align-items-center gap-2 fw-bold fs-5 mb-2">
+            <i class="bi bi-tree-fill text-emeraldGlow" aria-hidden="true"></i>
+            <span>DoğaBilge AI A.Ş.</span>
+          </div>
+          <p class="small text-body-secondary mb-1">
+            Merkez: ODTÜ Teknokent Gümüş Blok, Çankaya / Ankara • Fabrika: Eskişehir OSB 22. Cad. No: 14 • Ticaret Sicil: 482910 • e-Fatura &amp; ETBİS Kayıtlı
+          </p>
+          <p class="small text-body-secondary mb-0">
+            Müşteri Destek: <span class="fw-semibold">destek@dogabilge.ai</span> • Kurumsal Tedarik: <span class="fw-semibold">kurumsal@dogabilge.ai</span>
+          </p>
+        </div>
+        <div class="col-md-5 text-md-end">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end small mb-2">
+            <a href="./index.html" class="text-decoration-none text-body-secondary">Ana Platform</a>
+            <a href="./tanitim.html" class="text-decoration-none text-body-secondary">Tanıtım</a>
+            <a href="#storeCatalog" class="text-decoration-none text-body-secondary">Ürün Kataloğu</a>
+            <a href="#kurumsalPaketler" class="text-decoration-none text-body-secondary">Kurumsal Paketler</a>
+          </div>
+          <p class="small text-body-secondary mb-0">&copy; 2026 DoğaBilge AI Teknoloji ve Eğitim Çözümleri A.Ş.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sepet Çekmecesi (Bootstrap Offcanvas) -->
+  <div class="offcanvas offcanvas-end store-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h5 fw-bold" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-check-fill text-emeraldGlow me-2" aria-hidden="true"></i>Alışveriş Sepetim
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Sepeti kapat"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <div>
+        <div id="cartEmptyState" class="text-center py-5">
+          <i class="bi bi-bag-x fs-1 text-body-secondary d-block mb-2" aria-hidden="true"></i>
+          <p class="fw-semibold mb-1">Sepetiniz şu an boş</p>
+          <p class="small text-body-secondary mb-0">Katalogdan ürün ekleyerek doğa dostu siparişinizi oluşturabilirsiniz.</p>
+        </div>
+
+        <div id="cartItemsList" class="d-flex flex-column gap-3"></div>
+      </div>
+
+      <div class="border-top pt-3 mt-4">
+        <!-- Kupon Girişi -->
+        <div class="mb-3">
+          <label for="cartCouponInput" class="form-label small fw-semibold mb-1">İndirim Kuponu (Örn: DOGA15)</label>
+          <div class="input-group input-group-sm">
+            <input id="cartCouponInput" type="text" class="form-control" placeholder="Kupon kodu girin">
+            <button id="applyCouponBtn" type="button" class="btn btn-outline-success fw-semibold">Uygula</button>
+          </div>
+          <div id="couponFeedback" class="small mt-1"></div>
+        </div>
+
+        <!-- Özet Satırları -->
+        <div class="d-flex flex-column gap-1 small mb-3">
+          <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">Ara Toplam</span>
+            <span id="cartSubtotal" class="fw-semibold">0 TL</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">Kupon İndirimi</span>
+            <span id="cartDiscount" class="fw-semibold text-emeraldGlow">-0 TL</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-body-secondary">Kargo</span>
+            <span id="cartShipping" class="fw-semibold">0 TL</span>
+          </div>
+          <div class="d-flex justify-content-between fs-6 fw-bold border-top pt-2 mt-1">
+            <span>Genel Toplam</span>
+            <span id="cartTotal" class="text-emeraldGlow">0 TL</span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button id="clearCartBtn" type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            Temizle
+          </button>
+          <button id="checkoutBtn" type="button" class="btn btn-success rounded-pill flex-grow-1 fw-semibold">
+            Siparişi Tamamla <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favoriler Çekmecesi (Bootstrap Offcanvas) -->
+  <div class="offcanvas offcanvas-end store-offcanvas" tabindex="-1" id="favsOffcanvas" aria-labelledby="favsOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h5 fw-bold" id="favsOffcanvasLabel">
+        <i class="bi bi-heart-fill text-danger me-2" aria-hidden="true"></i>Favori Ürünlerim
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Favorileri kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="favEmptyState" class="text-center py-5">
+        <i class="bi bi-heart fs-1 text-body-secondary d-block mb-2" aria-hidden="true"></i>
+        <p class="fw-semibold mb-1">Henüz favori ürününüz yok</p>
+        <p class="small text-body-secondary mb-0">Ürün kartlarındaki kalp simgesine tıklayarak favorilerinize ekleyebilirsiniz.</p>
+      </div>
+      <div id="favItemsList" class="d-flex flex-column gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Ürün Detay Modalı -->
+  <div class="modal fade" id="storeProductModal" tabindex="-1" aria-labelledby="storeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <span id="storeModalCategory" class="badge rounded-pill text-bg-success mb-1">Kategori</span>
+            <h3 class="modal-title h4 fw-bold" id="storeModalTitle">Ürün Adı</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <div id="storeModalVisual" class="store-modal-visual rounded-4 p-5 text-center d-flex align-items-center justify-content-center">
+                <i class="bi bi-box-seam display-3 text-emeraldGlow" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div id="storeModalRating" class="small fw-semibold mb-2"></div>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span id="storeModalPrice" class="h3 fw-bold text-emeraldGlow mb-0">0 TL</span>
+                <span id="storeModalOldPrice" class="small text-body-secondary text-decoration-line-through"></span>
+              </div>
+              <p id="storeModalDesc" class="text-body-secondary small mb-3"></p>
+              <h4 class="small fw-bold text-uppercase text-body-secondary mb-2">Teknik Özellikler</h4>
+              <ul id="storeModalSpecs" class="list-unstyled small d-flex flex-column gap-1 mb-4"></ul>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="input-group input-group-sm" style="width: 7.5rem;">
+                  <button id="modalQtyMinus" type="button" class="btn btn-outline-secondary" aria-label="Adet azalt">-</button>
+                  <input id="modalQtyInput" type="number" class="form-control text-center" value="1" min="1" max="50" aria-label="Ürün adedi">
+                  <button id="modalQtyPlus" type="button" class="btn btn-outline-secondary" aria-label="Adet artır">+</button>
+                </div>
+                <button id="modalAddToCartBtn" type="button" class="btn btn-success rounded-pill px-4 fw-semibold flex-grow-1">
+                  <i class="bi bi-bag-plus-fill me-2" aria-hidden="true"></i>Sepete Ekle
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sipariş ve Kurumsal Teklif Modalı -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h3 class="modal-title h5 fw-bold" id="checkoutModalTitle">
+            <i class="bi bi-bag-check text-emeraldGlow me-2" aria-hidden="true"></i>Sipariş &amp; Kurumsal Teklif Formu
+          </h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="checkoutForm" class="needs-validation" novalidate>
+          <div class="modal-body p-4">
+            <div id="checkoutSummaryText" class="alert alert-success border-0 rounded-4 small mb-3">
+              Sipariş özetiniz hazırlanıyor...
+            </div>
+
+            <div class="mb-3">
+              <label for="checkoutName" class="form-label small fw-semibold">Ad Soyad / Yetkili Kişi</label>
+              <input id="checkoutName" type="text" class="form-control" placeholder="Örn. Ahmet Demir" required minlength="2">
+              <div class="invalid-feedback">Lütfen en az 2 karakterlik ad soyad girin.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="checkoutCompany" class="form-label small fw-semibold">Kurum / Okul Adı (İsteğe Bağlı)</label>
+              <input id="checkoutCompany" type="text" class="form-control" placeholder="Örn. Atatürk Anadolu Lisesi / Bireysel">
+            </div>
+
+            <div class="mb-3">
+              <label for="checkoutEmail" class="form-label small fw-semibold">E-posta Adresi</label>
+              <input id="checkoutEmail" type="email" class="form-control" placeholder="satin.alma@kurum.edu.tr" required>
+              <div class="invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="checkoutAddress" class="form-label small fw-semibold">Teslimat / Fatura Adresi</label>
+              <textarea id="checkoutAddress" class="form-control" rows="2" placeholder="İl, ilçe, mahalle ve açık adres..." required minlength="10"></textarea>
+              <div class="invalid-feedback">Lütfen en az 10 karakterlik teslimat adresi girin.</div>
+            </div>
+
+            <div class="mb-1">
+              <label for="checkoutPayment" class="form-label small fw-semibold">Ödeme / Teklif Yöntemi</label>
+              <select id="checkoutPayment" class="form-select" required>
+                <option value="" selected disabled>Seçiniz...</option>
+                <option value="kart">Kurumsal / Bireysel Kredi Kartı</option>
+                <option value="havale">Havale / EFT (%2 Ek Eko-İndirim)</option>
+                <option value="teklif">Kamu / Okul Proforma Teklif Faturası</option>
+              </select>
+              <div class="invalid-feedback">Lütfen bir ödeme veya teklif yöntemi seçin.</div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">İptal</button>
+            <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold">
+              <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Onayla ve Gönder
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yukarı Çık Düğmesi -->
+  <button
+    id="storeBackToTopBtn"
+    type="button"
+    class="btn btn-success rounded-circle shadow position-fixed bottom-0 end-0 m-4 d-none"
+    style="width: 3rem; height: 3rem; z-index: 1040;"
+    aria-label="Sayfanın en üstüne çık"
+  >
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Mağaza Bildirim Toast -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1080;">
+    <div id="storeToast" class="toast align-items-center text-bg-success border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          <span id="storeToastMessage">İşlem tamamlandı!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle, Mağaza & Chatbot Scriptleri -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./scripts/store.js" defer></script>
+  <script src="./scripts/chatbot.js" defer></script>
+</body>
+</html>

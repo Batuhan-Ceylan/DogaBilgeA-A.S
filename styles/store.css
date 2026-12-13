@@ -1,0 +1,560 @@
+/* ==========================================================================
+   DoğaBilge AI A.Ş. — Mağaza Stylesheet (styles/store.css)
+   Original, Trendyol-inspired high-conversion eco-tech marketplace UI
+   Themes: Light ("Doğa Aydınlık") & Dark ("Gece Ormanı")
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Announcement Bar & Store Sticky Search Header
+   -------------------------------------------------------------------------- */
+
+.store-announcement-bar {
+  background: linear-gradient(90deg, rgba(5, 150, 105, 0.08), var(--db-clay-soft), rgba(13, 148, 136, 0.08));
+  border-color: var(--db-border) !important;
+  color: var(--db-text);
+  font-size: 0.92rem;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-announcement-bar {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), var(--db-clay-soft), rgba(45, 212, 191, 0.12));
+}
+
+.store-coupon-highlight {
+  color: var(--db-clay);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+#storeNavbar {
+  background-color: var(--db-navbar-bg) !important;
+  border-color: var(--db-border) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+#storeNavbar .navbar-brand {
+  color: var(--db-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#storeNavbar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#storeNavbar .nav-link {
+  color: var(--db-text-muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #storeNavbar .nav-link {
+    font-size: 0.84rem;
+    padding: 0.38rem 0.52rem;
+  }
+  #storeNavbar .btn-sm {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
+  }
+  #storeSearchForm {
+    max-width: 12.5rem !important;
+  }
+}
+
+#storeNavbar .nav-link:hover {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+#storeNavbar .nav-link.active {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.22);
+}
+
+:is(html.dark, [data-theme="dark"]) #storeNavbar .navbar-toggler {
+  border-color: var(--db-border-strong);
+  color: var(--db-text);
+}
+
+:is(html.dark, [data-theme="dark"]) #storeNavbar .navbar-toggler-icon {
+  filter: invert(1) brightness(1.3);
+}
+
+.store-search-group .form-control {
+  border-color: var(--db-border-strong);
+  background-color: var(--db-surface-solid);
+  color: var(--db-text);
+  padding-block: 0.5rem;
+}
+
+.store-search-group .form-control:focus {
+  border-color: var(--db-emerald-bright);
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Store Hero & Commercial Trust Badges
+   -------------------------------------------------------------------------- */
+
+.store-hero-section {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, transparent 100%);
+  border-color: var(--db-border) !important;
+  isolation: isolate;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-hero-section {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+}
+
+.store-trust-badge {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
+}
+
+.store-trust-badge:hover {
+  transform: translateY(-3px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Left Filter Sidebar & Mobile Filter Offcanvas
+   -------------------------------------------------------------------------- */
+
+.store-filter-sidebar {
+  --bs-offcanvas-bg: var(--db-surface-solid);
+  --bs-offcanvas-color: var(--db-text);
+  --bs-offcanvas-border-color: var(--db-border);
+}
+
+@media (min-width: 992px) {
+  .store-filter-sidebar {
+    position: sticky;
+    top: 5.4rem;
+    background-color: var(--db-surface);
+    color: var(--db-text);
+    border: 1px solid var(--db-border);
+    box-shadow: var(--db-shadow-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+.store-filter-sidebar .form-check-input {
+  background-color: var(--db-surface-solid);
+  border-color: var(--db-border-strong);
+  cursor: pointer;
+}
+
+.store-filter-sidebar .form-check-input:checked {
+  background-color: var(--db-emerald);
+  border-color: var(--db-emerald);
+}
+
+.store-filter-sidebar .form-check-label {
+  cursor: pointer;
+  color: var(--db-text);
+}
+
+[data-store-cat],
+[data-min-rating] {
+  transition: all 0.18s ease;
+}
+
+[data-store-cat].active,
+[data-min-rating].active {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Catalog Toolbar, Chips & Dynamic Product Cards (#storeProductGrid)
+   -------------------------------------------------------------------------- */
+
+.store-toolbar {
+  border: 1px solid var(--db-border) !important;
+}
+
+#activeFilterChips .badge,
+#activeFilterChips button {
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#storeProductGrid .card,
+.store-product-card {
+  height: 100%;
+  border-radius: 1.35rem 0.5rem 1.35rem 1.15rem !important;
+  overflow: hidden;
+  border: 1px solid var(--db-border) !important;
+  background-color: var(--db-surface);
+  color: var(--db-text);
+  box-shadow: var(--db-shadow-card) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s ease,
+              border-color 0.26s ease;
+}
+
+#storeProductGrid .card:hover,
+.store-product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+.store-product-card .border-top {
+  border-color: var(--db-border-strong) !important;
+}
+
+/* Bespoke Hardware-Kit Visual Stage (Lab-Mat Blueprint Grid + Crosshair Ticks) */
+.store-card-thumb,
+.store-card-visual,
+.store-modal-visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.14) 0%, rgba(194, 89, 63, 0.08) 55%, rgba(2, 132, 199, 0.12) 100%);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.store-card-thumb::before,
+.store-modal-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.38) 0%, transparent 62%),
+    linear-gradient(to right, rgba(15, 61, 46, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 46, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-card-thumb::before,
+:is(html.dark, [data-theme="dark"]) .store-modal-visual::before {
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(52, 211, 153, 0.14) 0%, transparent 64%),
+    linear-gradient(to right, rgba(110, 231, 183, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 231, 183, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.store-card-thumb::after,
+.store-modal-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0.65rem;
+  pointer-events: none;
+  z-index: 0;
+  border-top: 1px dashed rgba(194, 89, 63, 0.25);
+  border-right: 1px dashed rgba(194, 89, 63, 0.25);
+  border-top-right-radius: 0.35rem;
+}
+
+.store-card-thumb > *,
+.store-modal-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+.store-card-thumb {
+  min-height: 11.25rem;
+}
+
+.store-modal-visual {
+  border: 1px solid var(--db-border);
+  border-radius: 1.25rem 0.5rem 1.25rem 1rem !important;
+}
+
+.store-card-badge.text-bg-danger {
+  background-color: var(--db-clay) !important;
+  color: #ffffff !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-card-thumb,
+:is(html.dark, [data-theme="dark"]) .store-card-visual,
+:is(html.dark, [data-theme="dark"]) .store-modal-visual {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(251, 191, 36, 0.09) 55%, rgba(56, 189, 248, 0.14) 100%);
+}
+
+/* Accent variants for card thumbs, mini thumbs & modal visuals */
+.store-accent-emerald,
+.store-visual--emerald {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(13, 148, 136, 0.08)) !important;
+  color: var(--db-emerald);
+}
+.store-accent-amber,
+.store-visual--amber {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.08)) !important;
+  color: var(--db-solar);
+}
+.store-accent-sky,
+.store-visual--sky {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.18), rgba(16, 185, 129, 0.08)) !important;
+  color: var(--db-sky);
+}
+.store-accent-teal,
+.store-visual--teal {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.18), rgba(16, 185, 129, 0.08)) !important;
+  color: var(--db-moss);
+}
+
+.store-card-icon,
+.store-card-visual i {
+  font-size: 3rem;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#storeProductGrid .card:hover .store-card-icon,
+#storeProductGrid .card:hover .store-card-visual i {
+  transform: scale(1.12);
+}
+
+.store-mini-thumb {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--db-border);
+}
+
+.store-card-badge,
+.store-eco-pill {
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+.store-ship-pill {
+  font-size: 0.8rem;
+  border-color: var(--db-border) !important;
+  color: var(--db-text) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-ship-pill {
+  background-color: var(--db-surface-subtle) !important;
+  color: var(--db-text) !important;
+}
+
+.store-rating-stars {
+  color: var(--db-solar);
+}
+
+/* Quick Favorite Heart Button */
+.store-card-fav {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+}
+
+[data-toggle-fav],
+.store-fav-btn,
+.store-card-fav {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: var(--db-surface-solid);
+  color: var(--db-text-muted);
+  border: 1px solid var(--db-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+[data-toggle-fav]:hover,
+.store-fav-btn:hover,
+.store-card-fav:hover {
+  transform: scale(1.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+[data-toggle-fav].is-fav,
+[data-toggle-fav].active,
+[data-toggle-fav][aria-pressed="true"],
+.store-fav-btn.is-fav,
+.store-card-fav.is-fav {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Tabular Numerals for Prices & Counts */
+#storeProductGrid,
+#cartSubtotal,
+#cartDiscount,
+#cartShipping,
+#cartTotal,
+#storeModalPrice,
+#storeModalOldPrice,
+#priceMaxLabel,
+#favCountBadge,
+#cartCountBadge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   B2B Institutional Bundles (#kurumsalPaketler)
+   -------------------------------------------------------------------------- */
+
+.store-b2b-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.store-b2b-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--db-emerald-bright), var(--db-moss), var(--db-solar));
+  opacity: 0.7;
+}
+
+.store-b2b-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+/* Product Card Compact 2-Item Spec Highlights (.store-card-specs) */
+.store-card-specs {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.75rem;
+  background-color: var(--db-surface-subtle);
+  border: 1px solid var(--db-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--db-text-muted);
+}
+
+.store-card-specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.store-card-specs li i {
+  color: var(--db-emerald);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.store-delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--db-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  white-space: nowrap;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-delivery-pill {
+  background-color: rgba(52, 211, 153, 0.14);
+  color: var(--db-emerald-bright);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* B2B Company Pricing Beside "Teklif Al" Button */
+.b2b-price-action {
+  border-color: var(--db-border) !important;
+  flex-wrap: wrap;
+}
+
+.b2b-price-box {
+  min-width: 0;
+}
+
+.b2b-price-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--db-text-soft) !important;
+}
+
+.b2b-price-value {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--db-clay);
+}
+
+:is(html.dark, [data-theme="dark"]) .b2b-price-value {
+  color: var(--db-clay);
+}
+
+/* --------------------------------------------------------------------------
+   Cart & Favorites Offcanvas Drawers + Modals (Light & Gece Ormanı)
+   -------------------------------------------------------------------------- */
+
+.store-offcanvas {
+  --bs-offcanvas-bg: var(--db-surface-solid);
+  --bs-offcanvas-color: var(--db-text);
+  --bs-offcanvas-border-color: var(--db-border);
+  background-color: var(--db-surface-solid) !important;
+  color: var(--db-text) !important;
+  border-left: 1px solid var(--db-border) !important;
+}
+
+.store-offcanvas .offcanvas-header,
+.store-offcanvas .border-top,
+.store-offcanvas .border-bottom {
+  border-color: var(--db-border) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .store-offcanvas .btn-close,
+:is(html.dark, [data-theme="dark"]) .store-filter-sidebar .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#cartItemsList .card,
+#favItemsList .card,
+.store-drawer-item {
+  background-color: var(--db-surface-subtle) !important;
+  color: var(--db-text) !important;
+  border: 1px solid var(--db-border) !important;
+}
+
+#modalQtyInput::-webkit-outer-spin-button,
+#modalQtyInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#modalQtyInput {
+  -moz-appearance: textfield;
+}
+
+@media (max-width: 575.98px) {
+  #storeNavbar .navbar-brand small {
+    font-size: 0.75rem !important;
+  }
+}

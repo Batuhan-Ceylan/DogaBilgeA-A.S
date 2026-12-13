@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DoğaBilge AI — Doğa koruma, akıllı eğitim ve yapay zeka teknolojilerinin sürdürülebilir geleceğini keşfeden etkileşimli yarışma platformu.">
+  <title>DoğaBilge AI — Doğa, Eğitim ve Yapay Zekanın Geleceği</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d2e'/%3E%3Cpath d='M32 12c-8 10-16 18-16 27a16 16 0 0 0 32 0c0-9-8-17-16-27z' fill='%2310b981'/%3E%3Cpath d='M32 24v24M32 34l6-5M32 40l-6-5' stroke='%23f6f8f5' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0f3d2e',
+            nightForest: '#07140f',
+            emeraldGlow: '#10b981',
+            moss: '#34d399',
+            sand: '#f3f6f1',
+            solar: '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom & Chatbot Stylesheets -->
+  <link rel="stylesheet" href="./styles/custom.css">
+  <link rel="stylesheet" href="./styles/chatbot.css">
+</head>
+<body class="bg-sand text-slate-900 dark:bg-nightForest dark:text-emerald-50 antialiased selection:bg-emerald-500/20">
+
+  <!-- Navigasyon -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top border-bottom backdrop-blur-md">
+      <div class="container py-1">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-decoration-none" href="#hero">
+          <span class="brand-badge d-inline-flex align-items-center justify-content-center rounded-3 p-2 bg-emerald-500/15 text-emerald-600 dark:text-moss">
+            <i class="bi bi-tree-fill fs-5" aria-hidden="true"></i>
+          </span>
+          <span class="tracking-tight">DoğaBilge <span class="text-emeraldGlow">AI</span></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 rounded-pill px-3"
+            aria-label="Temayı değiştir"
+          >
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Gece Modu</span>
+          </button>
+
+          <button
+            id="openDemoModalBtn"
+            type="button"
+            class="btn btn-success btn-sm rounded-pill px-3 fw-semibold d-none d-md-inline-flex align-items-center gap-2"
+          >
+            <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+            <span>Canlı Demo</span>
+          </button>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Menüyü aç veya kapat"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Ana Sayfa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#etki">Etki</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#sutunlar">Üç Sütun</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#simulator">Simülatör</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projeler">Projeler</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#quiz">Yarışma</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#sss">SSS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#lokasyon">Konum &amp; Fabrika</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#iletisim">Katıl</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="./tanitim.html"><i class="bi bi-images me-1 text-solar" aria-hidden="true"></i>Tanıtım</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="./magaza.html"><i class="bi bi-bag-heart-fill me-1 text-emeraldGlow" aria-hidden="true"></i>Mağaza</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü -->
+    <section id="hero" class="hero-section py-5 lg:py-20 position-relative overflow-hidden">
+      <div class="hero-topography" aria-hidden="true"></div>
+      <div class="container py-4 lg:py-8">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/25 dark:border-emerald-400/30 shadow-sm backdrop-blur-sm mb-4">
+              <i class="bi bi-award-fill text-solar" aria-hidden="true"></i>
+              <span class="small fw-semibold">2026 Ulusal Sürdürülebilirlik ve Yapay Zeka Yarışması</span>
+            </div>
+
+            <h1 class="display-4 fw-bold lh-sm mb-4 tracking-tight">
+              Doğa, Eğitim ve <span class="hero-gradient-text">Yapay Zekanın</span> Ortak Geleceği
+            </h1>
+
+            <p class="lead text-body-secondary mb-4">
+              Orman yangınlarını büyümeden yakalayan saha sensörlerimiz, köy ve şehir okullarındaki öğrencilerin gerçek verilerle ders işlediği atölyelere bağlanıyor. Üstelik tüm modellerimizi güneş enerjisiyle, en düşük güç tüketimiyle çalıştırıyoruz.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <button
+                id="exploreSimulatorBtn"
+                type="button"
+                class="btn btn-success btn-lg rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+                <span>Simülatörü Keşfet</span>
+              </button>
+
+              <button
+                id="startQuizBtn"
+                type="button"
+                class="btn btn-outline-success btn-lg rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                <span>Bilgi Yarışmasına Başla</span>
+              </button>
+
+              <a
+                href="./magaza.html"
+                class="btn btn-outline-secondary btn-lg rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-shop" aria-hidden="true"></i>
+                <span>Mağazayı İncele</span>
+              </a>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-4 small text-body-secondary">
+              <span class="d-inline-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-emeraldGlow" aria-hidden="true"></i>
+                Açık Ekosistem Verisi
+              </span>
+              <span class="d-inline-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-emeraldGlow" aria-hidden="true"></i>
+                Adaptif Öğrenme Motoru
+              </span>
+              <span class="d-inline-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-emeraldGlow" aria-hidden="true"></i>
+                Güneş Enerjili Edge YZ
+              </span>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-telemetry-strip d-flex align-items-center justify-content-between gap-2 px-3 py-2 mb-3 rounded-3 small font-monospace">
+              <span><span class="telemetry-dot" aria-hidden="true"></span>ANKARA AR-GE • ESKİŞEHİR FABRİKA</span>
+              <span class="text-body-secondary">CANLI TELEMETRİ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <article class="card hero-stat-card border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md transition-all duration-300">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill text-bg-success bg-opacity-25 text-success dark:text-emerald-300 px-3 py-2">Orman Güvenliği</span>
+                  <i class="bi bi-shield-check fs-4 text-emeraldGlow" aria-hidden="true"></i>
+                </div>
+                <div class="h2 fw-bold mb-1 tabular-nums">%96,4</div>
+                <p class="small text-body-secondary mb-3">Erken yangın ve izinsiz kesim akustik tespit doğruluğu.</p>
+                <div class="bento-meter" aria-hidden="true"><span class="bento-meter-fill bg-emerald-500" style="width: 96%;"></span></div>
+              </article>
+
+              <article class="card hero-stat-card sm:translate-y-2 border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md transition-all duration-300">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill text-bg-warning bg-opacity-25 text-warning dark:text-amber-300 px-3 py-2">Eğitim Hızı</span>
+                  <i class="bi bi-mortarboard-fill fs-4 text-solar" aria-hidden="true"></i>
+                </div>
+                <div class="h2 fw-bold mb-1 tabular-nums">2,8x</div>
+                <p class="small text-body-secondary mb-3">Adaptif ekoloji modülleriyle kavrama ve proje üretme artışı.</p>
+                <div class="bento-meter" aria-hidden="true"><span class="bento-meter-fill bg-amber-500" style="width: 84%;"></span></div>
+              </article>
+
+              <article class="card hero-stat-card border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md transition-all duration-300">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill text-bg-info bg-opacity-25 text-info dark:text-sky-300 px-3 py-2">Su Tasarrufu</span>
+                  <i class="bi bi-droplet-half fs-4 text-info" aria-hidden="true"></i>
+                </div>
+                <div class="h2 fw-bold mb-1 tabular-nums">%41</div>
+                <p class="small text-body-secondary mb-3">Toprak nemi tahmini ile akıllı tarım ve fidanlık sulama kazancı.</p>
+                <div class="bento-meter" aria-hidden="true"><span class="bento-meter-fill bg-sky-500" style="width: 72%;"></span></div>
+              </article>
+
+              <article class="card hero-stat-card sm:translate-y-2 border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md transition-all duration-300">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill text-bg-secondary bg-opacity-25 dark:text-slate-200 px-3 py-2">Yeşil Altyapı</span>
+                  <i class="bi bi-cpu-fill fs-4 text-moss" aria-hidden="true"></i>
+                </div>
+                <div class="h2 fw-bold mb-1 tabular-nums">%100</div>
+                <p class="small text-body-secondary mb-3">Saha düğümlerinde yenilenebilir güneş enerjili uç bilişim.</p>
+                <div class="bento-meter" aria-hidden="true"><span class="bento-meter-fill bg-teal-400" style="width: 100%;"></span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etki Sayaçları Bölümü -->
+    <section id="etki" class="impact-section py-5 border-top border-bottom">
+      <div class="container py-3">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <div class="editorial-kicker justify-content-center">
+            <span class="editorial-kicker-num">01</span>
+            <span>Ölçülebilir Etki</span>
+            <span class="editorial-kicker-rule" aria-hidden="true"></span>
+          </div>
+          <h2 class="fw-bold mb-2">Rakamlarla DoğaBilge Ekosistemi</h2>
+          <p class="text-body-secondary mb-0">Bugüne dek kurduğumuz sensörlerden sınıflara ulaşan verilerle kaç ağacı izlediğimizi ve kaç öğrenciyle buluştuğumuzu açıkça paylaşıyoruz.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <div class="card counter-card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 text-emeraldGlow w-14 h-14">
+                <i class="bi bi-tree fs-2" aria-hidden="true"></i>
+              </div>
+              <div class="display-6 fw-bold mb-1" data-counter-target="148500">0</div>
+              <div class="fw-semibold small">Korunan ve İzlenen Ağaç</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card counter-card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-2xl bg-amber-500/15 dark:bg-amber-400/15 text-solar w-14 h-14">
+                <i class="bi bi-people-fill fs-2" aria-hidden="true"></i>
+              </div>
+              <div class="display-6 fw-bold mb-1" data-counter-target="42600">0</div>
+              <div class="fw-semibold small">Eğitilen Öğrenci &amp; Öğretmen</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card counter-card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-2xl bg-sky-500/15 dark:bg-sky-400/15 text-info w-14 h-14">
+                <i class="bi bi-broadcast fs-2" aria-hidden="true"></i>
+              </div>
+              <div class="display-6 fw-bold mb-1" data-counter-target="3240">0</div>
+              <div class="fw-semibold small">Sahadaki Güneş Enerjili Sensör</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="card counter-card border-0 shadow-sm rounded-4 p-4 text-center h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-2xl bg-teal-500/15 dark:bg-teal-400/15 text-moss w-14 h-14">
+                <i class="bi bi-cloud-check-fill fs-2" aria-hidden="true"></i>
+              </div>
+              <div class="display-6 fw-bold mb-1" data-counter-target="18900">0</div>
+              <div class="fw-semibold small">Ton Azaltılan CO₂ Emisyonu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Üç Sütun Bölümü -->
+    <section id="sutunlar" class="pillars-section py-5">
+      <div class="container py-4">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <div class="editorial-kicker justify-content-center">
+            <span class="editorial-kicker-num">02</span>
+            <span>Temel Yaklaşım</span>
+            <span class="editorial-kicker-rule" aria-hidden="true"></span>
+          </div>
+          <h2 class="fw-bold mb-2">Sahadan Sınıfa Uzanan Üç Adım</h2>
+          <p class="text-body-secondary mb-0">Ormanda topladığımız veriyi masaya koyuyor, öğretmenlerle birlikte ders içeriğine dönüştürüyor ve bunu doğaya yük olmadan yapıyoruz.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card pillar-card border-0 shadow-sm rounded-4 p-4 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="pillar-icon d-inline-flex align-items-center justify-content-center rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 text-emeraldGlow mb-3 p-3 shadow-sm" style="width: 3.5rem; height: 3.5rem;">
+                <i class="bi bi-flower1 fs-3" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">1. Doğa Koruma</h3>
+              <p class="text-body-secondary mb-3">
+                Uydu görüntüleri ve ağaç gövdelerindeki ses sensörleri, kuraklık belirtisini ve duman riskini ekipler sahaya ulaşmadan saatler önce haber verir.
+              </p>
+              <ul class="list-unstyled small text-body-secondary mb-3 d-flex flex-column gap-2">
+                <li><i class="bi bi-dot text-emeraldGlow me-1" aria-hidden="true"></i>Biyoçeşitlilik ses haritalama</li>
+                <li><i class="bi bi-dot text-emeraldGlow me-1" aria-hidden="true"></i>Akıllı su havzası erken uyarısı</li>
+                <li><i class="bi bi-dot text-emeraldGlow me-1" aria-hidden="true"></i>Endemik tür yaşam alanı takibi</li>
+              </ul>
+              <div class="card-meta-list pt-3 mt-auto border-top small">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-body-secondary">Saha Kapsamı</span>
+                  <span class="fw-semibold text-emeraldGlow">148.500 ağaç</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-body-secondary">Uyarı Hızı</span>
+                  <span class="fw-semibold">&lt; 45 sn saha bildirimi</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card pillar-card border-0 shadow-sm rounded-4 p-4 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="pillar-icon d-inline-flex align-items-center justify-content-center rounded-2xl bg-amber-500/15 dark:bg-amber-400/15 text-solar mb-3 p-3 shadow-sm" style="width: 3.5rem; height: 3.5rem;">
+                <i class="bi bi-book-half fs-3" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">2. Akıllı Eğitim</h3>
+              <p class="text-body-secondary mb-3">
+                Öğrenciler kitaptaki kurgusal sayılar yerine kendi bölgelerindeki orman ve su ölçümlerini inceleyerek somut çözüm projeleri geliştirir.
+              </p>
+              <ul class="list-unstyled small text-body-secondary mb-3 d-flex flex-column gap-2">
+                <li><i class="bi bi-dot text-solar me-1" aria-hidden="true"></i>Seviyeye uyarlanan ekoloji laboratuvarı</li>
+                <li><i class="bi bi-dot text-solar me-1" aria-hidden="true"></i>Çevrimdışı çalışan köy okulu paketleri</li>
+                <li><i class="bi bi-dot text-solar me-1" aria-hidden="true"></i>Proje tabanlı iklim okuryazarlığı</li>
+              </ul>
+              <div class="card-meta-list pt-3 mt-auto border-top small">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-body-secondary">Okul Ağı</span>
+                  <span class="fw-semibold text-solar">312 aktif okul</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-body-secondary">Müfredat</span>
+                  <span class="fw-semibold">3 yaş kademesi • 18 deney</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card pillar-card border-0 shadow-sm rounded-4 p-4 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="pillar-icon d-inline-flex align-items-center justify-content-center rounded-2xl bg-teal-500/15 dark:bg-teal-400/15 text-moss mb-3 p-3 shadow-sm" style="width: 3.5rem; height: 3.5rem;">
+                <i class="bi bi-cpu fs-3" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">3. Yapay Zeka Sinerjisi</h3>
+              <p class="text-body-secondary mb-3">
+                Küçük boyutlu TinyML modelleri ve güneş panelli saha kutuları sayesinde analizler buluta taşınmadan yerinde tamamlanır.
+              </p>
+              <ul class="list-unstyled small text-body-secondary mb-3 d-flex flex-column gap-2">
+                <li><i class="bi bi-dot text-moss me-1" aria-hidden="true"></i>Düşük enerjili TinyML çıkarımı</li>
+                <li><i class="bi bi-dot text-moss me-1" aria-hidden="true"></i>Şeffaf ve açıklanabilir karar modelleri</li>
+                <li><i class="bi bi-dot text-moss me-1" aria-hidden="true"></i>Açık kaynaklı eğitim veri setleri</li>
+              </ul>
+              <div class="card-meta-list pt-3 mt-auto border-top small">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-body-secondary">Enerji Tasarrufu</span>
+                  <span class="fw-semibold text-moss">%88 daha az tüketim</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-body-secondary">Uç Güç Tüketimi</span>
+                  <span class="fw-semibold">1,4 W güneş beslemeli</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İnteraktif Simülatör Bölümü -->
+    <section id="simulator" class="simulator-section py-5 border-top border-bottom">
+      <div class="container py-4">
+        <div class="row align-items-end mb-4 g-3">
+          <div class="col-lg-8">
+            <div class="editorial-kicker">
+              <span class="editorial-kicker-num">03</span>
+              <span>Canlı Simülatör</span>
+              <span class="editorial-kicker-rule" aria-hidden="true"></span>
+            </div>
+            <h2 class="fw-bold mb-2">YZ Ekosistem &amp; Eğitim Simülatörü</h2>
+            <p class="text-body-secondary mb-0">Kaydırıcıları sağa sola çekip bütçeyi orman, okul ve su projeleri arasında paylaştırın; sonuçların anında nasıl değiştiğini görün.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end" role="group" aria-label="Hazır senaryolar">
+              <button type="button" class="btn btn-outline-success btn-sm rounded-pill" data-preset="dengeli">Dengeli</button>
+              <button type="button" class="btn btn-outline-success btn-sm rounded-pill" data-preset="yesil">Yeşil Koruma</button>
+              <button type="button" class="btn btn-outline-success btn-sm rounded-pill" data-preset="egitim">Eğitim Odaklı</button>
+              <button id="resetSimBtn" type="button" class="btn btn-outline-secondary btn-sm rounded-pill">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Sıfırla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 h-100 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <h3 class="h5 fw-bold mb-4">Yatırım ve Odak Parametreleri</h3>
+
+              <div class="sim-slider-group mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="aiForestSlider" class="form-label fw-semibold mb-0">
+                    <i class="bi bi-tree-fill text-emeraldGlow me-2" aria-hidden="true"></i>Orman Gözlem &amp; Yangın YZ
+                  </label>
+                  <span id="aiForestValue" class="badge text-bg-success rounded-pill">%50</span>
+                </div>
+                <input type="range" class="form-range" id="aiForestSlider" min="0" max="100" value="50">
+                <div class="form-text">Sensör yoğunluğu, uydu analizi ve erken müdahale otomasyonu.</div>
+              </div>
+
+              <div class="sim-slider-group mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="aiEduSlider" class="form-label fw-semibold mb-0">
+                    <i class="bi bi-mortarboard-fill text-solar me-2" aria-hidden="true"></i>Adaptif Ekoloji Eğitimi YZ
+                  </label>
+                  <span id="aiEduValue" class="badge text-bg-warning rounded-pill">%50</span>
+                </div>
+                <input type="range" class="form-range" id="aiEduSlider" min="0" max="100" value="50">
+                <div class="form-text">Kişiselleştirilmiş müfredat, sanal doğa laboratuvarı ve öğretmen desteği.</div>
+              </div>
+
+              <div class="sim-slider-group mb-0">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="aiWaterSlider" class="form-label fw-semibold mb-0">
+                    <i class="bi bi-droplet-fill text-info me-2" aria-hidden="true"></i>Akıllı Su &amp; Toprak Optimizasyonu
+                  </label>
+                  <span id="aiWaterValue" class="badge text-bg-info rounded-pill">%50</span>
+                </div>
+                <input type="range" class="form-range" id="aiWaterSlider" min="0" max="100" value="50">
+                <div class="form-text">Hassas sulama, mikro iklim tahmini ve tarımsal atık azaltımı.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 h-100 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <h3 class="h5 fw-bold mb-4">Öngörülen Sürdürülebilirlik Çıktıları</h3>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-4">
+                    <div class="sim-metric-tile sim-metric-tile--eco p-3 rounded-4 bg-body-tertiary border text-center h-100">
+                      <div class="small text-body-secondary mb-1">Ekosistem Sağlığı</div>
+                      <div id="simEcoScore" class="h3 fw-bold text-emeraldGlow mb-0">74/100</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="sim-metric-tile sim-metric-tile--edu p-3 rounded-4 bg-body-tertiary border text-center h-100">
+                      <div class="small text-body-secondary mb-1">Eğitim Erişimi</div>
+                      <div id="simEduScore" class="h3 fw-bold text-solar mb-0">70/100</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="sim-metric-tile sim-metric-tile--co2 p-3 rounded-4 bg-body-tertiary border text-center h-100">
+                      <div class="small text-body-secondary mb-1">CO₂ Tasarrufu</div>
+                      <div id="simCo2Saved" class="h3 fw-bold text-info mb-0">12.500 t</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between small fw-semibold mb-2">
+                    <span>Genel Doğa-Eğitim-YZ Denge Endeksi</span>
+                    <span id="simBalanceLabel">Dengeli Gelişim</span>
+                  </div>
+                  <div class="progress" style="height: 0.9rem;">
+                    <div
+                      id="simProgressBar"
+                      class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                      role="progressbar"
+                      style="width: 72%;"
+                      aria-valuenow="72"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Sürdürülebilirlik Fonksiyon Grafiği -->
+                <div id="simChartContainer" class="sim-chart-container mb-4 p-3 rounded-4 bg-body-tertiary border">
+                  <div class="sim-chart-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h4 class="small fw-bold mb-0">Sürdürülebilirlik Fonksiyon Grafiği (t = 0–5 yıl)</h4>
+                    <span id="simChartTotalBadge" class="badge rounded-pill text-bg-success">5 Yıllık Toplam: 62.500 t CO₂</span>
+                  </div>
+
+                  <div class="sim-chart-legend d-flex flex-wrap align-items-center gap-3 small mb-2">
+                    <span class="sim-legend-item d-inline-flex align-items-center gap-1">
+                      <span class="sim-legend-dot sim-legend-dot--eco" aria-hidden="true"></span>
+                      <span>Ekosistem Skoru</span>
+                    </span>
+                    <span class="sim-legend-item d-inline-flex align-items-center gap-1">
+                      <span class="sim-legend-dot sim-legend-dot--edu" aria-hidden="true"></span>
+                      <span>Eğitim Erişimi</span>
+                    </span>
+                    <span class="sim-legend-item d-inline-flex align-items-center gap-1">
+                      <span class="sim-legend-dot sim-legend-dot--co2" aria-hidden="true"></span>
+                      <span>Yıllık CO₂ Tasarrufu</span>
+                    </span>
+                  </div>
+
+                  <div id="simChartFormulas" class="sim-chart-formulas d-flex flex-wrap gap-2 mb-2">
+                    <code id="simFormulaEco" class="sim-formula sim-formula--eco"></code>
+                    <code id="simFormulaEdu" class="sim-formula sim-formula--edu"></code>
+                    <code id="simFormulaCo2" class="sim-formula sim-formula--co2"></code>
+                  </div>
+
+                  <svg id="simChartSvg" class="sim-chart-svg w-100 h-auto d-block" viewBox="0 0 520 220" role="img" aria-labelledby="simChartTitle simChartDesc">
+                    <title id="simChartTitle">Sürdürülebilirlik Fonksiyon Grafiği (t = 0–5 yıl)</title>
+                    <desc id="simChartDesc">Simülatör parametrelerine göre t = 0 ile 5 yıl arasındaki sürekli ekosistem skoru, eğitim erişimi ve yıllık CO2 tasarrufu fonksiyon grafiği.</desc>
+                    <defs>
+                      <linearGradient id="simEcoAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <g id="simChartGrid"></g>
+                    <g id="simChartBars"></g>
+                    <g id="simChartCo2Curve"></g>
+                    <path id="simEcoArea" class="sim-chart-area" d=""></path>
+                    <path id="simEcoLine" class="sim-chart-line sim-chart-line--eco" d=""></path>
+                    <path id="simEduLine" class="sim-chart-line sim-chart-line--edu" d=""></path>
+                    <g id="simChartPoints"></g>
+                    <g id="simChartCursor"></g>
+                    <g id="simChartAxes"></g>
+                  </svg>
+
+                  <p id="simChartReadout" class="sim-chart-readout mb-0" aria-live="polite"></p>
+                  <p id="simChartCaption" class="sim-chart-caption mb-0"></p>
+                </div>
+              </div>
+
+              <div class="alert alert-success border-0 rounded-4 mb-0 d-flex align-items-start gap-3" role="status">
+                <i class="bi bi-lightbulb-fill fs-5 mt-1" aria-hidden="true"></i>
+                <p id="simInsightText" class="mb-0 small">
+                  Dengeli bir bütçe hem sahadaki orman izleme ağını ayakta tutuyor hem de sınıflardaki öğrencilere düzenli veri akışı sağlıyor.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projeler ve Eğitim Modülleri Bölümü -->
+    <section id="projeler" class="projects-section py-5">
+      <div class="container py-4">
+        <div class="text-center max-w-2xl mx-auto mb-4">
+          <div class="editorial-kicker justify-content-center">
+            <span class="editorial-kicker-num">04</span>
+            <span>Uygulama Portföyü</span>
+            <span class="editorial-kicker-rule" aria-hidden="true"></span>
+          </div>
+          <h2 class="fw-bold mb-2">Projeler &amp; Eğitim Modülleri</h2>
+          <p class="text-body-secondary mb-0">Sahada çalışan donanımlardan okullarda kullanılan ders setlerine kadar geliştirdiğimiz bütün araçlara buradan göz atabilirsiniz.</p>
+        </div>
+
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Proje kategori filtreleri">
+              <button type="button" class="btn btn-success rounded-pill px-3 active" data-filter="all">Tümü (6)</button>
+              <button type="button" class="btn btn-outline-success rounded-pill px-3" data-filter="doga">Doğa Koruma</button>
+              <button type="button" class="btn btn-outline-success rounded-pill px-3" data-filter="egitim">Akıllı Eğitim</button>
+              <button type="button" class="btn btn-outline-success rounded-pill px-3" data-filter="ai">Yapay Zeka &amp; Veri</button>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <input
+                id="projectSearchInput"
+                type="search"
+                class="form-control"
+                placeholder="Proje veya modül ara..."
+                aria-label="Proje veya modül ara"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsEmptyState" class="alert alert-light border text-center rounded-4 py-5 d-none" role="status">
+          <i class="bi bi-search fs-1 text-body-secondary d-block mb-2" aria-hidden="true"></i>
+          <h3 class="h5 fw-bold mb-1">Eşleşen proje bulunamadı</h3>
+          <p class="text-body-secondary mb-0">Farklı bir anahtar kelime deneyin veya tüm kategorileri seçin.</p>
+        </div>
+
+        <div class="row g-4" id="projectsGrid">
+          <!-- Kart 1 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="doga" data-title="Orman Gözcüsü Akustik YZ" data-detail-id="orman-gozcusu">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-success">Doğa Koruma</span>
+                  <i class="bi bi-soundwave fs-4 text-emeraldGlow" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Orman Gözcüsü Akustik YZ</h3>
+                <p class="small text-body-secondary mb-3">
+                  Ağaç gövdelerine yerleştirilen güneş enerjili mikrofonlarla motorlu testere, yangın çıtırtısı ve yaban hayatı seslerini anında sınıflandırır.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">8 km LoRaWAN</span>
+                  <span class="badge rounded-pill text-bg-light border">%96,4 Doğruluk</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-geo-alt text-emeraldGlow me-1" aria-hidden="true"></i>Pilot: Bolu &amp; Kazdağları • 2025 yazından beri sahada
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="orman-gozcusu">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Kart 2 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="egitim" data-title="EkoSınıf Adaptif Öğrenme" data-detail-id="ekosinif-adaptif">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-warning">Akıllı Eğitim</span>
+                  <i class="bi bi-journal-code fs-4 text-solar" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">EkoSınıf Adaptif Öğrenme</h3>
+                <p class="small text-body-secondary mb-3">
+                  Öğrencilerin yaşına ve yaşadıkları bölgenin iklimine göre uyarlanan ekoloji ve veri okuryazarlığı etkinlikleri sunar.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">Çevrimdışı Paket</span>
+                  <span class="badge rounded-pill text-bg-light border">18 STEM Deneyi</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-mortarboard text-solar me-1" aria-hidden="true"></i>Hedef: 5–11. Sınıf • 64 köy okulunda aktif
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="ekosinif-adaptif">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Kart 3 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="ai" data-title="Suİzi Akıllı Tarım ve Sulama" data-detail-id="suizi-akilli">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-info">Yapay Zeka &amp; Veri</span>
+                  <i class="bi bi-moisture fs-4 text-info" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Suİzi Akıllı Tarım ve Sulama</h3>
+                <p class="small text-body-secondary mb-3">
+                  Toprak nemi, buharlaşma hızı ve 7 günlük hava tahminlerini birleştirerek damla sulama vanalarını otonom yönetir.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">%41 Su Tasarrufu</span>
+                  <span class="badge rounded-pill text-bg-light border">7 Günlük Tahmin</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-geo-alt text-info me-1" aria-hidden="true"></i>Pilot: Konya Ovası &amp; Aydın • 2026 Bahar kurulumu
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="suizi-akilli">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Kart 4 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="doga" data-title="BiyoKalkan Biyoçeşitlilik Haritası" data-detail-id="biyokalkan-harita">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-success">Doğa Koruma</span>
+                  <i class="bi bi-bug-fill fs-4 text-emeraldGlow" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">BiyoKalkan Biyoçeşitlilik Haritası</h3>
+                <p class="small text-body-secondary mb-3">
+                  Vatandaş bilimi fotoğraflarıyla tozlayıcı böcek ve endemik bitki popülasyonlarını bilgisayarlı görüyle gerçek zamanlı haritalar.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">240+ Tür Tanıma</span>
+                  <span class="badge rounded-pill text-bg-light border">940nm Gece Görüş</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-people text-emeraldGlow me-1" aria-hidden="true"></i>Hedef: Doğa Kulüpleri • Vatandaş bilimi ağı
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="biyokalkan-harita">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Kart 5 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="egitim" data-title="YeşilKampüs İklim Simülasyon Labı" data-detail-id="yesilkampus-lab">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-warning">Akıllı Eğitim</span>
+                  <i class="bi bi-globe-europe-africa fs-4 text-solar" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">YeşilKampüs İklim Simülasyon Labı</h3>
+                <p class="small text-body-secondary mb-3">
+                  Okulların kendi elektrik, su ve atık kayıtlarını dijital ikiz üzerinde deneyerek sıfır atık planı hazırlamasına yardımcı olur.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">Dijital İkiz</span>
+                  <span class="badge rounded-pill text-bg-light border">Sıfır Atık Planı</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-building text-solar me-1" aria-hidden="true"></i>Pilot: 28 Anadolu Lisesi • Dönemlik karbon takibi
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="yesilkampus-lab">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Kart 6 -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="ai" data-title="KarbonPusula Yeşil Veri Merkezi" data-detail-id="karbonpusula-veri">
+            <article class="card project-card border-0 shadow-sm rounded-4 h-100 p-4 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill text-bg-info">Yapay Zeka &amp; Veri</span>
+                  <i class="bi bi-lightning-fill fs-4 text-info" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5 fw-bold mb-2">KarbonPusula Yeşil Veri Merkezi</h3>
+                <p class="small text-body-secondary mb-3">
+                  YZ eğitim iş yüklerini şebekedeki yenilenebilir enerji üretiminin zirve saatlerine otomatik kaydırarak karbon yoğunluğunu düşürür.
+                </p>
+                <div class="project-meta-chips d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge rounded-pill text-bg-light border">%38 Emisyon Düşüşü</span>
+                  <span class="badge rounded-pill text-bg-light border">Güneş Zamanlaması</span>
+                </div>
+                <p class="project-field-line small text-body-secondary mb-3 pt-2 border-top">
+                  <i class="bi bi-hdd-rack text-info me-1" aria-hidden="true"></i>Kapsam: Okul &amp; Üniversite Sunucuları • 7/24 aktif
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline-success rounded-pill w-100 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" data-open-project="karbonpusula-veri">
+                <span>Detayları Gör</span><i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proje Detay Modalı -->
+    <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-labelledby="modalProjectTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-bottom">
+            <div>
+              <span id="modalProjectCategory" class="badge rounded-pill text-bg-success mb-1">Kategori</span>
+              <h3 class="modal-title h4 fw-bold" id="modalProjectTitle">Proje Başlığı</h3>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body p-4">
+            <p id="modalProjectBody" class="mb-4 text-body-secondary">Proje detay açıklaması burada görüntülenecek.</p>
+            <div class="p-3 rounded-4 bg-body-tertiary border">
+              <div class="small fw-bold text-emeraldGlow mb-1">
+                <i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i>Ölçülen Yarışma Etkisi
+              </div>
+              <p id="modalProjectImpact" class="mb-0 small">Etki özeti burada yer alacak.</p>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Kapat</button>
+            <a href="#iletisim" class="btn btn-success rounded-pill px-4" data-bs-dismiss="modal">Programa Katıl</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Bilgi Yarışması (Doğa & YZ Quiz) -->
+    <section id="quiz" class="quiz-section py-5 border-top border-bottom">
+      <div class="container py-4">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card quiz-card-shell border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <div>
+                  <div class="editorial-kicker">
+                    <span class="editorial-kicker-num">05</span>
+                    <span>Etkileşimli Test</span>
+                    <span class="editorial-kicker-rule" aria-hidden="true"></span>
+                  </div>
+                  <h2 class="h3 fw-bold mb-0">Doğa &amp; Yapay Zeka Bilgi Yarışması</h2>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span id="quizProgress" class="badge text-bg-secondary rounded-pill px-3 py-2">Soru 1 / 5</span>
+                  <span id="quizScore" class="badge text-bg-success rounded-pill px-3 py-2">Puan: 0</span>
+                </div>
+              </div>
+
+              <div id="quizQuestion" class="h5 fw-semibold mb-4">
+                Yarışma sorusu yükleniyor...
+              </div>
+
+              <div id="quizOptions" class="d-grid gap-2 mb-4" role="group" aria-label="Soru seçenekleri"></div>
+
+              <div id="quizFeedback" class="alert d-none rounded-4 mb-4" role="status"></div>
+
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <button id="quizRestartBtn" type="button" class="btn btn-outline-secondary rounded-pill px-4">
+                  <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Yeniden Başla
+                </button>
+                <button id="quizNextBtn" type="button" class="btn btn-success rounded-pill px-4" disabled>
+                  Sonraki Soru <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular (SSS) -->
+    <section id="sss" class="faq-section py-5">
+      <div class="container py-4">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-5">
+              <div class="editorial-kicker justify-content-center">
+                <span class="editorial-kicker-num">06</span>
+                <span>Merak Edilenler</span>
+                <span class="editorial-kicker-rule" aria-hidden="true"></span>
+              </div>
+              <h2 class="fw-bold mb-2">Sıkça Sorulan Sorular</h2>
+              <p class="text-body-secondary mb-0">Sensörlerin nasıl çalıştığı, köy okullarının sisteme nasıl katılabildiği ve enerji tüketimiyle ilgili en çok sorulan sorular.</p>
+            </div>
+
+            <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden border" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                    DoğaBilge AI neyi farklı yapıyor, asıl amacı nedir?
+                  </button>
+                </h3>
+                <div id="faqCollapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body text-body-secondary">
+                    Biz doğa koruma işiyle okul eğitimini birbirinden ayırmıyoruz. Ormanlardan ve su havzalarından gelen gerçek saha ölçümleri yalnızca erken uyarı üretmiyor; aynı gün okullardaki öğrencilerin inceleyebileceği canlı ders materyaline dönüşüyor.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                    Yapay zeka modelleri doğayı korurken kendi enerji tüketimini nasıl dengeler?
+                  </button>
+                </h3>
+                <div id="faqCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body text-body-secondary">
+                    Saha sensörlerinde yüksek güç tüketen bulut çağrıları yerine kuantize edilmiş TinyML uç modelleri kullanılır. Ağır model eğitimleri ise KarbonPusula modülü aracılığıyla şebekede güneş ve rüzgar enerjisi üretiminin en yüksek olduğu saatlere planlanır.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                    İnternet erişimi kısıtlı köy okulları eğitim modüllerinden yararlanabilir mi?
+                  </button>
+                </h3>
+                <div id="faqCollapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body text-body-secondary">
+                    Evet. EkoSınıf modülleri çevrimdışı yerel paketler halinde çalışacak şekilde tasarlanmıştır. Yerel sensör düğümleriyle Bluetooth/LoRa üzerinden eşleşen ders paketleri, sürekli internet bağlantısı olmadan da etkileşimli deneyler yapılmasına imkan tanır.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                    Yarışma jürisi ve ziyaretçiler projeyi nasıl deneyebilir?
+                  </button>
+                </h3>
+                <div id="faqCollapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body text-body-secondary">
+                    Yukarıdaki simülatörde farklı bütçe senaryolarını deneyebilir, projeler bölümündeki saha örneklerini açabilir ya da aşağıdaki formdan okulunuz veya kurumunuz adına bize doğrudan yazabilirsiniz.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Konum ve Yeşil Üretim Fabrikası Bölümü -->
+    <section id="lokasyon" class="location-section py-5 border-top">
+      <div class="container py-4">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-7">
+            <div class="editorial-kicker">
+              <span class="editorial-kicker-num">07</span>
+              <span>Sahadaki Yerimiz</span>
+              <span class="editorial-kicker-rule" aria-hidden="true"></span>
+            </div>
+            <h2 class="fw-bold mb-2">Konum &amp; Yeşil Üretim Fabrikası</h2>
+            <p class="text-body-secondary mb-0">
+              DoğaBilge AI A.Ş. olarak yazılımı Ankara'daki Ar-Ge merkezimizde geliştiriyor, tüm sensör ve STEM kitlerimizi Eskişehir'deki güneş enerjili tesisimizde üretiyoruz.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <div class="d-inline-flex flex-wrap gap-2" role="group" aria-label="Yerleşke seçimi">
+              <button
+                type="button"
+                class="btn btn-success btn-sm rounded-pill px-3 fw-semibold active"
+                data-location-tab="merkez"
+                aria-pressed="true"
+              >
+                <i class="bi bi-building me-1" aria-hidden="true"></i>Merkez Ofis (Ankara)
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold"
+                data-location-tab="fabrika"
+                aria-pressed="false"
+              >
+                <i class="bi bi-sun-fill me-1" aria-hidden="true"></i>Yeşil Fabrika (Eskişehir)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Sol: İki Yerleşke Kartı -->
+          <div class="col-lg-6 d-flex flex-column gap-4">
+            <article id="locationCardMerkez" data-location-card="merkez" class="card location-card is-active border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="location-icon d-inline-flex align-items-center justify-content-center rounded-3 bg-emerald-500/15 text-emeraldGlow p-3">
+                    <i class="bi bi-cpu-fill fs-4" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <span class="badge rounded-pill text-bg-success bg-opacity-25 text-success dark:text-emerald-300 mb-1">Ar-Ge &amp; Yazılım</span>
+                    <h3 class="h5 fw-bold mb-0">Merkez Ofis &amp; Ar-Ge Laboratuvarı</h3>
+                  </div>
+                </div>
+                <span class="small font-monospace text-body-secondary">39.8917° K, 32.7756° D</span>
+              </div>
+
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill text-emeraldGlow me-2" aria-hidden="true"></i>
+                <strong>Adres:</strong> ODTÜ Teknokent Gümüş Blok, Çankaya / Ankara
+              </p>
+              <p class="small text-body-secondary mb-2">
+                <i class="bi bi-clock-fill text-solar me-2" aria-hidden="true"></i>
+                <strong>Çalışma Saatleri:</strong> Hafta içi 09:00 – 18:00 (Okul ve öğretmen demo ziyaretleri: Çarşamba &amp; Cuma 10:00 – 16:00)
+              </p>
+              <p class="small text-body-secondary mb-3">
+                TinyML akustik modelleri, adaptif eğitim içerikleri ve açık veri panosu bu merkezdeki 14 kişilik mühendis ve eğitimci ekibi tarafından geliştirilir.
+              </p>
+              <div class="location-capability-strip d-flex flex-wrap gap-2 mb-3 pt-2 border-top small">
+                <span class="badge rounded-pill text-bg-light border">14 Uzman Mühendis &amp; Eğitimci</span>
+                <span class="badge rounded-pill text-bg-light border">Günlük 6 Okul Demo Kapasitesi</span>
+              </div>
+              <div>
+                <a
+                  href="https://www.openstreetmap.org/?mlat=39.8917&amp;mlon=32.7756#map=15/39.8917/32.7756"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-success btn-sm rounded-pill px-3"
+                >
+                  <i class="bi bi-map me-1" aria-hidden="true"></i>Haritada Aç (Ankara)
+                </a>
+              </div>
+            </article>
+
+            <article id="locationCardFabrika" data-location-card="fabrika" class="card location-card border-0 shadow-sm rounded-4 p-4 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="location-icon d-inline-flex align-items-center justify-content-center rounded-3 bg-amber-500/15 text-solar p-3">
+                    <i class="bi bi-sun-fill fs-4" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <span class="badge rounded-pill text-bg-warning bg-opacity-25 text-warning dark:text-amber-300 mb-1">%100 Güneş Enerjili</span>
+                    <h3 class="h5 fw-bold mb-0">Güneş Enerjili Üretim Fabrikası</h3>
+                  </div>
+                </div>
+                <span class="small font-monospace text-body-secondary">39.7445° K, 30.6184° D</span>
+              </div>
+
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill text-solar me-2" aria-hidden="true"></i>
+                <strong>Adres:</strong> Eskişehir Organize Sanayi Bölgesi 22. Cadde No: 14, Odunpazarı / Eskişehir
+              </p>
+              <p class="small text-body-secondary mb-2">
+                <i class="bi bi-clock-fill text-emeraldGlow me-2" aria-hidden="true"></i>
+                <strong>Çalışma Saatleri:</strong> Pazartesi – Cumartesi 08:30 – 17:30 (Öğrenci teknik gezileri: Perşembe öğleden sonra randevulu)
+              </p>
+              <p class="small text-body-secondary mb-3">
+                Sensör ve STEM kit montaj hattı çatımızdaki güneş panelleriyle beslenir. Her cihaz IP67 sızdırmazlık ve kalibrasyon testinden geçerek okullara ve sahalara sevk edilir.
+              </p>
+              <div class="location-capability-strip d-flex flex-wrap gap-2 mb-3 pt-2 border-top small">
+                <span class="badge rounded-pill text-bg-light border">45 kWp Çatı Güneş Santrali</span>
+                <span class="badge rounded-pill text-bg-light border">Aylık 1.200 Kit &amp; Sensör Montajı</span>
+              </div>
+              <div>
+                <a
+                  href="https://www.openstreetmap.org/?mlat=39.7445&amp;mlon=30.6184#map=15/39.7445/30.6184"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-success btn-sm rounded-pill px-3"
+                >
+                  <i class="bi bi-map me-1" aria-hidden="true"></i>Haritada Aç (Eskişehir)
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Sağ: Etkileşimli Şematik Harita ve Seçili Yerleşke Özeti -->
+          <div class="col-lg-6">
+            <div id="locationMapCard" class="card location-map-shell border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column justify-content-between bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="small fw-semibold text-uppercase text-body-secondary">İç Anadolu Eko-Üretim Koridoru</span>
+                  <span id="locationActiveBadge" class="badge rounded-pill text-bg-success">Ankara • Ar-Ge Merkezi</span>
+                </div>
+
+                <div class="location-schematic rounded-4 overflow-hidden border mb-4 p-3">
+                  <svg id="locationSchematicSvg" viewBox="0 0 560 270" class="w-100 h-auto d-block" role="img" aria-label="Eskişehir OSB ve Ankara ODTÜ Teknokent konum şeması">
+                    <defs>
+                      <linearGradient id="corridorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#10b981" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Topoğrafik kontur çizgileri -->
+                    <path d="M20,210 C110,165 180,235 280,185 C370,140 450,205 540,160" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.5" />
+                    <path d="M15,120 C120,85 210,145 310,95 C405,50 475,115 545,75" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="1.5" />
+                    <path d="M35,55 C145,25 245,75 345,42 C430,15 495,55 535,35" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1.5" />
+
+                    <!-- Lojistik ve veri hattı (Eskişehir <-> Ankara) -->
+                    <path d="M135,155 Q275,105 425,125" fill="none" stroke="url(#corridorGrad)" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round" />
+                    <text x="275" y="102" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11" font-weight="600">230 km • Sıfır Karbon Lojistik Koridoru</text>
+
+                    <!-- Eskişehir Fabrika Noktası -->
+                    <g id="mapPinFabrika">
+                      <circle cx="135" cy="155" r="24" fill="#f59e0b" fill-opacity="0.18" />
+                      <circle cx="135" cy="155" r="10" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+                      <text x="135" y="196" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Eskişehir OSB</text>
+                      <text x="135" y="213" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11">Güneş Enerjili Fabrika</text>
+                    </g>
+
+                    <!-- Ankara Merkez Noktası -->
+                    <g id="mapPinMerkez">
+                      <circle cx="425" cy="125" r="28" fill="#10b981" fill-opacity="0.22" />
+                      <circle cx="425" cy="125" r="11" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
+                      <text x="425" y="169" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Ankara Teknokent</text>
+                      <text x="425" y="186" text-anchor="middle" fill="currentColor" fill-opacity="0.72" font-size="11">Merkez Ofis &amp; Ar-Ge</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 bg-body-tertiary border">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                  <h4 id="locationActiveTitle" class="h6 fw-bold mb-0">Merkez Ofis &amp; Ar-Ge Laboratuvarı</h4>
+                  <span id="locationActiveCoords" class="small font-monospace text-emeraldGlow">39.8917° K, 32.7756° D</span>
+                </div>
+                <p id="locationActiveAddress" class="small mb-1">ODTÜ Teknokent Gümüş Blok, Çankaya / Ankara</p>
+                <p id="locationActiveHours" class="small text-body-secondary mb-3">Hafta içi 09:00 – 18:00 • Okul/öğretmen demo randevuları açık</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a
+                    id="locationActiveMapLink"
+                    href="https://www.openstreetmap.org/?mlat=39.8917&amp;mlon=32.7756#map=15/39.8917/32.7756"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-success btn-sm rounded-pill px-3 fw-semibold"
+                  >
+                    <i class="bi bi-compass me-1" aria-hidden="true"></i>OpenStreetMap'te Görüntüle
+                  </a>
+                  <a href="#iletisim" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    Ziyaret Randevusu Al
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yarışma Kayıt & İletişim Formu -->
+    <section id="iletisim" class="contact-section py-5 border-top">
+      <div class="container py-4">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <div class="editorial-kicker">
+              <span class="editorial-kicker-num">08</span>
+              <span>Harekete Geç</span>
+              <span class="editorial-kicker-rule" aria-hidden="true"></span>
+            </div>
+            <h2 class="fw-bold mb-3">DoğaBilge Ekosistemine Katılın</h2>
+            <p class="text-body-secondary mb-4">
+              Okulunuzda pilot sınıf kurmak, saha sensör ağımıza destek vermek ya da aklınızdaki bir soruyu sormak isterseniz formu doldurmanız yeterli.
+            </p>
+            <div class="d-flex flex-column gap-3 small">
+              <div class="d-flex align-items-center gap-3">
+                <span class="p-2 rounded-3 bg-emerald-500/15 text-emeraldGlow"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span>
+                <span>ODTÜ Teknokent, Ankara • Üretim: Eskişehir OSB</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="p-2 rounded-3 bg-emerald-500/15 text-emeraldGlow"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span>
+                <span>iletisim@dogabilge.ai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card quiz-card-shell border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white/85 dark:bg-emerald-950/60 backdrop-blur-md">
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="fullName" class="form-label fw-semibold">Ad Soyad</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="Örn. Zeynep Yılmaz" required minlength="2">
+                    <div class="invalid-feedback">Lütfen en az 2 karakterlik adınızı ve soyadınızı girin.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="emailInput" class="form-label fw-semibold">E-posta Adresi</label>
+                    <input type="email" class="form-control" id="emailInput" placeholder="ornek@okul.edu.tr" required>
+                    <div class="invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="roleSelect" class="form-label fw-semibold">Katılım Rolü</label>
+                    <select class="form-select" id="roleSelect" required>
+                      <option value="" selected disabled>Rolünüzü seçiniz...</option>
+                      <option value="ogrenci">Öğrenci / Genç Araştırmacı</option>
+                      <option value="ogretmen">Öğretmen / Akademisyen</option>
+                      <option value="gonullu">Doğa &amp; İklim Gönüllüsü</option>
+                      <option value="gelistirici">Yapay Zeka &amp; Donanım Geliştiricisi</option>
+                      <option value="juri">Yarışma Jürisi / Kurum Temsilcisi</option>
+                    </select>
+                    <div class="invalid-feedback">Lütfen bir katılım rolü seçin.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="messageInput" class="form-label fw-semibold">Mesajınız veya Proje Öneriniz</label>
+                    <textarea class="form-control" id="messageInput" rows="4" placeholder="Doğa, eğitim veya yapay zeka alanındaki fikrinizi ya da pilot talebinizi yazın..." required minlength="10"></textarea>
+                    <div class="invalid-feedback">Lütfen en az 10 karakterlik bir mesaj yazın.</div>
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 fw-semibold w-full sm:w-auto">
+                      <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Başvuruyu Gönder
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="border-top py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 fw-bold fs-5 mb-2">
+            <i class="bi bi-tree-fill text-emeraldGlow" aria-hidden="true"></i>
+            <span>DoğaBilge AI</span>
+          </div>
+          <p class="small text-body-secondary mb-0">
+            Orman sensörleri, okul eğitim kitleri ve düşük enerjili yapay zeka araçları geliştiren DoğaBilge AI platformu.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end small mb-2">
+            <a href="#hero" class="text-decoration-none text-body-secondary">Ana Sayfa</a>
+            <a href="#simulator" class="text-decoration-none text-body-secondary">Simülatör</a>
+            <a href="#projeler" class="text-decoration-none text-body-secondary">Projeler</a>
+            <a href="#quiz" class="text-decoration-none text-body-secondary">Yarışma</a>
+            <a href="#sss" class="text-decoration-none text-body-secondary">SSS</a>
+            <a href="#lokasyon" class="text-decoration-none text-body-secondary">Konum &amp; Fabrika</a>
+            <a href="./tanitim.html" class="text-decoration-none text-body-secondary fw-semibold">Tanıtım</a>
+            <a href="./magaza.html" class="text-decoration-none text-emeraldGlow fw-semibold">Mağaza</a>
+          </div>
+          <p class="small text-body-secondary mb-0">&copy; 2026 DoğaBilge AI Yarışma Ekibi. Tüm hakları saklıdır.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Yukarı Çık Düğmesi -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    class="btn btn-success rounded-circle shadow position-fixed bottom-0 end-0 m-4 d-none"
+    style="width: 3rem; height: 3rem; z-index: 1040;"
+    aria-label="Sayfanın en üstüne çık"
+  >
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap Bildirim Toast -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1080;">
+    <div id="feedbackToast" class="toast align-items-center text-bg-success border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          <span id="toastMessage">Başvurunuz başarıyla alındı!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle & App Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./scripts/app.js" defer></script>
+  <script src="./scripts/chatbot.js" defer></script>
+</body>
+</html>

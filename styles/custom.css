@@ -1,0 +1,1452 @@
+/* ==========================================================================
+   DoğaBilge AI — Custom Stylesheet
+   Themes: Light ("Doğa Aydınlık") & Dark ("Gece Ormanı")
+   Informed by eco-tech & AI-EdTech UI patterns:
+   - Grounded organic linen/sage & tonal nocturnal forest elevation
+   - Modular bento telemetry cards & subtle botanical contour texture
+   - WCAG-conscious contrast & Bootstrap 5 + Tailwind CSS harmony
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Doğa Aydınlık (Light Mode — Warm Linen & Sage Palette) */
+  --db-bg: #f3f6f1;
+  --db-bg-band: rgba(232, 240, 230, 0.72);
+  --db-bg-elevated: #e8efe6;
+  --db-surface: rgba(255, 255, 255, 0.88);
+  --db-surface-solid: #ffffff;
+  --db-surface-subtle: #edf3eb;
+  --db-navbar-bg: rgba(247, 250, 245, 0.86);
+
+  --db-heading: #0c1a14;
+  --db-text: #162921;
+  --db-text-muted: #334d41;
+  --db-text-soft: #3d5a4c;
+
+  --db-border: rgba(15, 61, 46, 0.11);
+  --db-border-strong: rgba(5, 150, 105, 0.3);
+
+  --db-emerald: #059669;
+  --db-emerald-bright: #10b981;
+  --db-moss: #0d9488;
+  --db-solar: #d97706;
+  --db-clay: #c2593f;
+  --db-clay-soft: rgba(194, 89, 63, 0.12);
+  --db-sky: #0284c7;
+
+  --db-shadow-card: 0 10px 28px -12px rgba(15, 45, 33, 0.1), 0 2px 6px -2px rgba(15, 45, 33, 0.05);
+  --db-shadow-hover: 0 20px 44px -14px rgba(5, 150, 105, 0.2), 0 8px 18px -6px rgba(15, 45, 33, 0.08);
+  --db-focus-ring: rgba(16, 185, 129, 0.42);
+  --db-pattern-dot: rgba(15, 61, 46, 0.05);
+  --db-contour-stroke: rgba(5, 150, 105, 0.08);
+  --db-glow-a: rgba(16, 185, 129, 0.13);
+  --db-glow-b: rgba(217, 119, 6, 0.09);
+  --db-glow-c: rgba(2, 132, 199, 0.08);
+
+  /* Sync Bootstrap 5 CSS Variables */
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-bg: var(--db-bg);
+  --bs-body-color: var(--db-text);
+  --bs-secondary-color: var(--db-text-muted);
+  --bs-tertiary-bg: var(--db-surface-subtle);
+  --bs-border-color: var(--db-border);
+  --bs-success: #059669;
+  --bs-success-rgb: 5, 150, 105;
+}
+
+/* Gece Ormanı (Dark Mode — Tonal Nocturnal Elevation, No Pure Black Halation) */
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --db-bg: #07140f;
+  --db-bg-band: rgba(11, 28, 21, 0.82);
+  --db-bg-elevated: #0b1c15;
+  --db-surface: rgba(15, 37, 28, 0.84);
+  --db-surface-solid: #112a20;
+  --db-surface-subtle: #153327;
+  --db-navbar-bg: rgba(7, 20, 15, 0.86);
+
+  --db-heading: #f6fbf8;
+  --db-text: #eef7f2;
+  --db-text-muted: #d2e6dc;
+  --db-text-soft: #bfd9cc;
+
+  --db-border: rgba(52, 211, 153, 0.15);
+  --db-border-strong: rgba(52, 211, 153, 0.36);
+
+  --db-emerald: #34d399;
+  --db-emerald-bright: #6ee7b7;
+  --db-moss: #2dd4bf;
+  --db-solar: #fbbf24;
+  --db-clay: #e07a5f;
+  --db-clay-soft: rgba(224, 122, 95, 0.16);
+  --db-sky: #38bdf8;
+
+  --db-shadow-card: 0 14px 34px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(167, 243, 208, 0.05);
+  --db-shadow-hover: 0 22px 48px -14px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(167, 243, 208, 0.12);
+  --db-focus-ring: rgba(52, 211, 153, 0.52);
+  --db-pattern-dot: rgba(52, 211, 153, 0.075);
+  --db-contour-stroke: rgba(52, 211, 153, 0.1);
+  --db-glow-a: rgba(16, 185, 129, 0.16);
+  --db-glow-b: rgba(251, 191, 36, 0.1);
+  --db-glow-c: rgba(56, 189, 248, 0.1);
+
+  --bs-body-bg: var(--db-bg);
+  --bs-body-color: var(--db-text);
+  --bs-secondary-color: var(--db-text-muted);
+  --bs-tertiary-bg: var(--db-surface-subtle);
+  --bs-border-color: var(--db-border);
+  --bs-card-bg: var(--db-surface);
+  --bs-card-color: var(--db-text);
+}
+
+/* --------------------------------------------------------------------------
+   Tailwind + Bootstrap 5 Conflict Resolution
+   -------------------------------------------------------------------------- */
+
+/* Tailwind's .collapse sets visibility: collapse, which hides Bootstrap's
+   .navbar-collapse and .accordion-collapse elements when shown. */
+.collapse {
+  visibility: visible !important;
+}
+
+.container {
+  margin-inline: auto;
+  padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Base Typography, Scroll & Organic Botanical Background Canvas
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.03125rem;
+  line-height: 1.66;
+  background-color: var(--db-bg);
+  color: var(--db-text);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--db-glow-a) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, var(--db-glow-b) 0%, transparent 34%),
+    radial-gradient(circle at 50% 74%, var(--db-glow-c) 0%, transparent 44%),
+    radial-gradient(var(--db-pattern-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+:is(html.dark, [data-theme="dark"]) body {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.navbar-brand,
+.display-4,
+.display-5,
+.display-6,
+.modal-title {
+  font-family: var(--font-display);
+  color: var(--db-heading);
+  letter-spacing: -0.02em;
+}
+
+.small,
+small {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.card p.small,
+.pillar-card li,
+.location-card p.small,
+.project-card p.small,
+.modal-body p,
+.accordion-body {
+  font-size: 0.96rem;
+  line-height: 1.64;
+}
+
+.form-label {
+  color: var(--db-heading);
+  font-size: 0.95rem;
+}
+
+.form-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--db-text-soft) !important;
+}
+
+.tabular-nums,
+[data-counter-target],
+#simEcoScore,
+#simEduScore,
+#simCo2Saved,
+#aiForestValue,
+#aiEduValue,
+#aiWaterValue,
+#quizProgress,
+#quizScore {
+  font-variant-numeric: tabular-nums;
+}
+
+section[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+.text-body-secondary {
+  color: var(--db-text-muted) !important;
+}
+
+.bg-body-tertiary {
+  background-color: var(--db-surface-subtle) !important;
+  color: var(--db-text);
+}
+
+/* Accessible Double-Layer Focus Rings */
+:where(a, button, input, select, textarea, .btn, .form-control, .form-select, .form-range, .accordion-button):focus-visible {
+  outline: 2.5px solid var(--db-emerald-bright) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--db-focus-ring) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar Styling (Light & Gece Ormanı)
+   -------------------------------------------------------------------------- */
+
+#mainNavbar {
+  background-color: var(--db-navbar-bg) !important;
+  border-color: var(--db-border) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#mainNavbar .navbar-brand {
+  color: var(--db-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#mainNavbar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#mainNavbar .nav-link {
+  color: var(--db-text-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 0.38rem 0.46rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+#mainNavbar .navbar-nav {
+  gap: 0.1rem !important;
+}
+
+@media (min-width: 1400px) {
+  #mainNavbar .nav-link {
+    font-size: 0.87rem;
+    padding: 0.4rem 0.54rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #mainNavbar .navbar-brand {
+    font-size: 1.02rem;
+  }
+  #mainNavbar .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.2rem;
+  }
+  #mainNavbar .nav-link {
+    font-size: 0.8rem;
+    padding: 0.32rem 0.44rem;
+  }
+  #mainNavbar .btn-sm {
+    font-size: 0.8rem;
+    padding: 0.34rem 0.64rem;
+  }
+}
+
+#mainNavbar .nav-link:hover {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+#mainNavbar .nav-link.active {
+  color: var(--db-emerald);
+  background-color: rgba(16, 185, 129, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.22);
+}
+
+:is(html.dark, [data-theme="dark"]) #mainNavbar .navbar-toggler {
+  border-color: var(--db-border-strong);
+  color: var(--db-text);
+}
+
+:is(html.dark, [data-theme="dark"]) #mainNavbar .navbar-toggler-icon {
+  filter: invert(1) brightness(1.3);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Topographic Motif & Section Surface Rhythm
+   -------------------------------------------------------------------------- */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-topography {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.72;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cpath d='M-40 160C90 110 190 220 330 175C470 130 550 55 680 95' stroke='%2310b981' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M-40 240C105 185 210 295 350 245C490 195 565 135 680 175' stroke='%2310b981' stroke-opacity='0.11' stroke-width='1.2'/%3E%3Cpath d='M-40 335C110 280 230 385 375 335C510 290 570 220 680 265' stroke='%230d9488' stroke-opacity='0.1' stroke-width='1.2'/%3E%3Cpath d='M-40 440C130 385 250 485 395 430C520 380 580 325 680 365' stroke='%23d97706' stroke-opacity='0.09' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 640px 640px;
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(68px);
+}
+
+.hero-section::before {
+  width: 24rem;
+  height: 24rem;
+  top: -5rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+  animation: floatAmbient 12s ease-in-out infinite;
+}
+
+.hero-section::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: -4rem;
+  right: -4rem;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.16), transparent 70%);
+  animation: floatAmbient 15s ease-in-out infinite reverse;
+}
+
+.hero-gradient-text {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(125deg, #0f3d2e 0%, #059669 44%, var(--db-clay) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-gradient-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 8%;
+  bottom: -0.06em;
+  height: 0.1em;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--db-emerald) 0%, var(--db-clay) 100%);
+  opacity: 0.72;
+}
+
+:is(html.dark, [data-theme="dark"]) .hero-gradient-text {
+  background: linear-gradient(125deg, #6ee7b7 0%, #34d399 48%, var(--db-clay) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-telemetry-strip {
+  background-color: var(--db-surface);
+  border: 1px solid var(--db-border);
+  color: var(--db-text);
+  box-shadow: var(--db-shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.telemetry-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--db-clay);
+  box-shadow: 0 0 0 3px var(--db-clay-soft);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.impact-section,
+.simulator-section,
+.quiz-section {
+  background-color: var(--db-bg-band);
+  border-color: var(--db-border) !important;
+}
+
+.border,
+.border-top,
+.border-bottom {
+  border-color: var(--db-border) !important;
+}
+
+/* Editorial Field-Dossier Section Kickers */
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--db-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.editorial-kicker-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.6rem;
+  border-radius: 0.45rem 0.15rem 0.45rem 0.3rem;
+  background-color: var(--db-clay-soft);
+  color: var(--db-clay);
+  border: 1px solid rgba(194, 89, 63, 0.32);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.editorial-kicker-rule {
+  display: inline-block;
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--db-clay), var(--db-emerald));
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--db-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   Bento Cards, Glassmorphism, Hover Lift & Micro-Meters
+   -------------------------------------------------------------------------- */
+
+.card {
+  background-color: var(--db-surface);
+  color: var(--db-text);
+  border: 1px solid var(--db-border) !important;
+  box-shadow: var(--db-shadow-card) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              background-color 0.28s ease;
+}
+
+.hero-stat-card,
+.counter-card,
+.pillar-card,
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Signature Botanical Field-Notebook Asymmetric Framing */
+.hero-stat-card,
+.pillar-card,
+.project-card,
+.location-card,
+.store-b2b-card {
+  border-radius: 1.5rem 0.55rem 1.5rem 1.2rem !important;
+}
+
+.hero-stat-card::after,
+.pillar-card::after,
+.project-card::after,
+.location-card::after,
+.store-b2b-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-right: 1.5px solid var(--db-clay);
+  border-bottom: 1.5px solid var(--db-clay);
+  border-bottom-right-radius: 0.35rem;
+  opacity: 0.36;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hero-stat-card:hover::after,
+.pillar-card:hover::after,
+.project-card:hover::after,
+.location-card:hover::after,
+.store-b2b-card:hover::after {
+  opacity: 0.85;
+  transform: translate(1px, 1px);
+}
+
+.hero-stat-card:hover,
+.counter-card:hover,
+.pillar-card:hover,
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+.pillar-card::before,
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--db-emerald-bright), var(--db-clay), var(--db-solar));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.pillar-card:hover::before,
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.bento-meter {
+  height: 0.35rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 61, 46, 0.1);
+  overflow: hidden;
+}
+
+:is(html.dark, [data-theme="dark"]) .bento-meter {
+  background-color: rgba(52, 211, 153, 0.14);
+}
+
+.bento-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.sim-metric-tile {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--db-border) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sim-metric-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tile-accent, var(--db-emerald-bright));
+}
+
+.sim-metric-tile--eco { --tile-accent: var(--db-emerald-bright); }
+.sim-metric-tile--edu { --tile-accent: var(--db-solar); }
+.sim-metric-tile--co2 { --tile-accent: var(--db-sky); }
+
+.project-card [data-open-project] i {
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover [data-open-project] i {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons, Badges & Interactive Controls
+   -------------------------------------------------------------------------- */
+
+.btn {
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(5, 150, 105, 0.5);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  border-color: #047857;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.6);
+}
+
+.btn-outline-success {
+  color: var(--db-emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.btn-outline-success:hover,
+.btn-outline-success.active {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.badge {
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.text-bg-success {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+}
+
+.text-bg-secondary {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+.btn-sm {
+  font-size: 0.875rem;
+}
+
+.btn-outline-secondary {
+  color: var(--db-text);
+  border-color: rgba(15, 61, 46, 0.28);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--db-surface-subtle);
+  color: var(--db-heading);
+  border-color: var(--db-border-strong);
+}
+
+:is(html.dark, [data-theme="dark"]) .btn-outline-secondary {
+  color: var(--db-text);
+  border-color: var(--db-border-strong);
+}
+
+:is(html.dark, [data-theme="dark"]) .btn-outline-secondary:hover {
+  background-color: rgba(52, 211, 153, 0.14);
+  border-color: var(--db-emerald);
+  color: #ffffff;
+}
+
+/* High-contrast badge fixes in Dark Mode */
+:is(html.dark, [data-theme="dark"]) .hero-stat-card .badge.text-success,
+:is(html.dark, [data-theme="dark"]) .location-card .badge.text-success {
+  color: #6ee7b7 !important;
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .hero-stat-card .badge.text-warning,
+:is(html.dark, [data-theme="dark"]) .location-card .badge.text-warning {
+  color: #fde68a !important;
+  background-color: rgba(245, 158, 11, 0.18) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .hero-stat-card .badge.text-info {
+  color: #7dd3fc !important;
+  background-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .hero-stat-card .badge.text-bg-secondary {
+  color: #e2e8f0 !important;
+  background-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Simulator Range Sliders & Progress Bar
+   -------------------------------------------------------------------------- */
+
+.sim-slider-group {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background-color: var(--db-surface-subtle);
+  border: 1px solid var(--db-border);
+  transition: border-color 0.2s ease;
+}
+
+.sim-slider-group:hover {
+  border-color: var(--db-border-strong);
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 0.48rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 61, 46, 0.15);
+}
+
+:is(html.dark, [data-theme="dark"]) .form-range::-webkit-slider-runnable-track {
+  background-color: rgba(52, 211, 153, 0.22);
+}
+
+.form-range::-webkit-slider-thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: -0.36rem;
+  background-color: var(--db-emerald-bright);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.form-range::-moz-range-track {
+  height: 0.48rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 61, 46, 0.15);
+}
+
+:is(html.dark, [data-theme="dark"]) .form-range::-moz-range-track {
+  background-color: rgba(52, 211, 153, 0.22);
+}
+
+.form-range::-moz-range-thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--db-emerald-bright);
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
+}
+
+.progress {
+  background-color: rgba(15, 61, 46, 0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+:is(html.dark, [data-theme="dark"]) .progress {
+  background-color: rgba(52, 211, 153, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   Live 5-Year Simulator Projection Chart (#simChartContainer)
+   -------------------------------------------------------------------------- */
+
+#simChartContainer,
+.sim-chart-container {
+  background-color: var(--db-surface-subtle) !important;
+  border-color: var(--db-border) !important;
+  border-radius: 1.25rem 0.5rem 1.25rem 1rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:is(html.dark, [data-theme="dark"]) #simChartContainer,
+:is(html.dark, [data-theme="dark"]) .sim-chart-container {
+  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.06);
+}
+
+.sim-chart-header h4 {
+  color: var(--db-text);
+  font-family: var(--font-display);
+}
+
+#simChartTotalBadge {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  background-color: var(--db-clay-soft) !important;
+  color: var(--db-clay) !important;
+  border: 1px solid rgba(194, 89, 63, 0.28);
+}
+
+.sim-chart-legend {
+  font-size: 0.86rem;
+  color: var(--db-text-muted);
+}
+
+.sim-legend-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.sim-legend-dot--eco {
+  background-color: var(--db-emerald);
+}
+
+.sim-legend-dot--edu {
+  background-color: var(--db-clay);
+}
+
+.sim-legend-dot--co2 {
+  width: 0.85rem;
+  height: 0.56rem;
+  border-radius: 0.2rem;
+  background-color: rgba(2, 132, 199, 0.16);
+  border: 1.5px dashed var(--db-sky);
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-legend-dot--co2 {
+  background-color: rgba(56, 189, 248, 0.18);
+  border-color: var(--db-sky);
+}
+
+.sim-chart-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sim-formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.55rem 0.2rem 0.55rem 0.45rem;
+  border: 1px solid var(--db-border);
+  background-color: var(--db-surface-solid);
+  color: var(--db-text);
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sim-formula--eco {
+  border-left: 3px solid var(--db-emerald);
+  background-color: rgba(5, 150, 105, 0.08);
+}
+
+.sim-formula--edu {
+  border-left: 3px solid var(--db-clay);
+  background-color: var(--db-clay-soft);
+}
+
+.sim-formula--co2 {
+  border-left: 3px solid var(--db-sky);
+  background-color: rgba(2, 132, 199, 0.08);
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-formula--eco {
+  background-color: rgba(52, 211, 153, 0.12);
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-formula--co2 {
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.sim-chart-svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.sim-chart-grid-line {
+  stroke: var(--db-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.75;
+}
+
+.sim-chart-grid-line--minor {
+  stroke: var(--db-border);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 3;
+  opacity: 0.5;
+}
+
+.sim-chart-axis-line {
+  stroke: var(--db-text-soft);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.sim-chart-axis-arrow {
+  fill: var(--db-text-soft);
+}
+
+.sim-chart-axis-label {
+  fill: var(--db-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-chart-axis-title {
+  fill: var(--db-text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.sim-chart-bar {
+  fill: rgba(2, 132, 199, 0.22);
+  stroke: rgba(2, 132, 199, 0.45);
+  stroke-width: 1;
+  transition: y 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              fill 0.2s ease;
+}
+
+.sim-chart-bar:hover {
+  fill: rgba(2, 132, 199, 0.36);
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-chart-bar {
+  fill: rgba(56, 189, 248, 0.24);
+  stroke: rgba(56, 189, 248, 0.48);
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-chart-bar:hover {
+  fill: rgba(56, 189, 248, 0.38);
+}
+
+.sim-chart-area {
+  fill: url(#simEcoAreaGrad);
+  transition: opacity 0.25s ease;
+}
+
+.sim-chart-line {
+  fill: none;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s ease;
+}
+
+.sim-chart-line--eco {
+  stroke: var(--db-emerald);
+}
+
+.sim-chart-line--edu {
+  stroke: var(--db-clay);
+  stroke-dasharray: 6 3;
+}
+
+.sim-chart-co2-area {
+  fill: rgba(2, 132, 199, 0.11);
+  transition: opacity 0.25s ease;
+}
+
+:is(html.dark, [data-theme="dark"]) .sim-chart-co2-area {
+  fill: rgba(56, 189, 248, 0.14);
+}
+
+.sim-chart-co2-curve {
+  fill: none;
+  stroke: var(--db-sky);
+  stroke-width: 2.25;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s ease;
+}
+
+.sim-chart-inflection circle,
+.sim-chart-inflection-dot {
+  fill: var(--db-surface-solid);
+  stroke: var(--db-emerald);
+  stroke-width: 2.25;
+}
+
+.sim-chart-inflection text,
+.sim-chart-inflection-label {
+  fill: var(--db-emerald);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.sim-chart-cursor-line {
+  stroke: var(--db-text-soft);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.sim-chart-cursor-dot {
+  stroke: var(--db-surface-solid);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.sim-chart-cursor-dot--eco { fill: var(--db-emerald); }
+.sim-chart-cursor-dot--edu { fill: var(--db-clay); }
+.sim-chart-cursor-dot--co2 { fill: var(--db-sky); }
+
+.sim-chart-point {
+  stroke: var(--db-surface-solid);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r 0.18s ease, filter 0.18s ease;
+}
+
+.sim-chart-point--eco {
+  fill: var(--db-emerald);
+}
+
+.sim-chart-point--edu {
+  fill: var(--db-clay);
+}
+
+.sim-chart-point:hover {
+  r: 6;
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.45));
+}
+
+.sim-chart-value-label {
+  fill: var(--db-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-chart-readout {
+  margin-top: 0.45rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 0.55rem;
+  background-color: var(--db-surface-solid);
+  border: 1px solid var(--db-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--db-text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.sim-chart-caption {
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--db-text-muted);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Form Controls, Alerts, Quiz Options (Light & Gece Ormanı)
+   -------------------------------------------------------------------------- */
+
+.form-control,
+.form-select,
+.input-group-text {
+  background-color: var(--db-surface-solid);
+  color: var(--db-text);
+  border-color: var(--db-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--db-surface-solid);
+  color: var(--db-text);
+  border-color: var(--db-emerald-bright);
+}
+
+.form-control::placeholder {
+  color: var(--db-text-soft);
+  opacity: 0.9;
+}
+
+.form-text {
+  color: var(--db-text-soft);
+}
+
+:is(html.dark, [data-theme="dark"]) .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a5c2b4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.alert-success {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .alert-success {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .alert-danger {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.34) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .alert-light {
+  background-color: var(--db-surface);
+  color: var(--db-text);
+  border-color: var(--db-border) !important;
+}
+
+/* Quiz Card & Interactive Option Buttons */
+.quiz-card-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-card-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--db-emerald-bright), var(--db-moss), var(--db-solar));
+}
+
+#quizOptions .btn,
+#quizOptions button {
+  text-align: left;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#quizOptions .btn:hover:not(:disabled),
+#quizOptions button:hover:not(:disabled) {
+  transform: translateX(3px);
+}
+
+:is(html.dark, [data-theme="dark"]) #quizOptions .btn-outline-secondary,
+:is(html.dark, [data-theme="dark"]) #quizOptions .btn-light {
+  background-color: var(--db-surface-subtle);
+  color: var(--db-text);
+  border-color: var(--db-border);
+}
+
+:is(html.dark, [data-theme="dark"]) #quizOptions .btn-outline-secondary:hover:not(:disabled) {
+  background-color: rgba(52, 211, 153, 0.16);
+  border-color: var(--db-emerald);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Accordion & Modal (Light & Gece Ormanı)
+   -------------------------------------------------------------------------- */
+
+.accordion {
+  border-color: var(--db-border) !important;
+  background-color: var(--db-surface);
+}
+
+.accordion-item {
+  background-color: transparent;
+  color: var(--db-text);
+  border-color: var(--db-border);
+}
+
+.accordion-button {
+  background-color: var(--db-surface);
+  color: var(--db-heading);
+  font-size: 1.02rem;
+  padding: 1.15rem 1.35rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--db-emerald);
+  box-shadow: none;
+}
+
+:is(html.dark, [data-theme="dark"]) .accordion-button:not(.collapsed) {
+  color: #ffffff;
+}
+
+.accordion-body {
+  background-color: var(--db-surface);
+  color: var(--db-text-muted);
+  padding: 0.25rem 1.35rem 1.25rem;
+}
+
+:is(html.dark, [data-theme="dark"]) .accordion-button::after {
+  filter: invert(1) brightness(1.4);
+}
+
+.modal-content {
+  background-color: var(--db-surface-solid);
+  color: var(--db-text);
+  border: 1px solid var(--db-border-strong) !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--db-border) !important;
+}
+
+:is(html.dark, [data-theme="dark"]) .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* --------------------------------------------------------------------------
+   Location & Green Factory Section (#lokasyon)
+   -------------------------------------------------------------------------- */
+
+.location-section {
+  background-color: var(--db-bg-band);
+  border-color: var(--db-border) !important;
+}
+
+.location-card {
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--db-border-strong) !important;
+  box-shadow: var(--db-shadow-hover) !important;
+}
+
+.location-card.is-active {
+  border-color: var(--db-emerald-bright) !important;
+  box-shadow: 0 16px 36px -14px rgba(16, 185, 129, 0.24), inset 3px 0 0 var(--db-emerald-bright) !important;
+}
+
+.location-icon {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+}
+
+.location-schematic {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.08) 0%, rgba(217, 119, 6, 0.06) 100%);
+  border-color: var(--db-border) !important;
+  color: var(--db-text);
+}
+
+:is(html.dark, [data-theme="dark"]) .location-schematic {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(11, 28, 21, 0.9) 100%);
+}
+
+#mapPinMerkez,
+#mapPinFabrika {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#mapPinMerkez.is-active,
+#mapPinFabrika.is-active {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Enriched Card Internals (Pillar, Project & Location Capability Strips)
+   -------------------------------------------------------------------------- */
+
+.card-meta-list {
+  border-color: var(--db-border) !important;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--db-surface-subtle);
+  margin-inline: -0.35rem;
+  padding: 0.75rem 0.9rem !important;
+  border-radius: 0.9rem;
+  border: 1px solid var(--db-border);
+}
+
+.project-meta-chips .badge,
+.location-capability-strip .badge {
+  background-color: var(--db-surface-subtle) !important;
+  color: var(--db-text) !important;
+  border-color: var(--db-border) !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+}
+
+.location-capability-strip {
+  border-color: var(--db-border) !important;
+}
+
+.project-field-line {
+  border-color: var(--db-border) !important;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--db-text-muted) !important;
+}
+
+/* Interactive Pointer-Tracked Botanical Spotlight (--mx, --my) */
+.pillar-card,
+.project-card,
+.store-product-card {
+  background-image: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.1),
+    transparent 70%
+  );
+}
+
+:is(html.dark, [data-theme="dark"]) .pillar-card,
+:is(html.dark, [data-theme="dark"]) .project-card,
+:is(html.dark, [data-theme="dark"]) .store-product-card {
+  background-image: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 211, 153, 0.14),
+    transparent 70%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Footer & Back-To-Top
+   -------------------------------------------------------------------------- */
+
+footer {
+  background-color: var(--db-bg-elevated);
+  border-color: var(--db-border) !important;
+}
+
+footer a:hover {
+  color: var(--db-emerald) !important;
+}
+
+#backToTopBtn {
+  backdrop-filter: blur(8px);
+}
+
+/* --------------------------------------------------------------------------
+   Animations, Scroll-Reveal & Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes floatAmbient {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+/* Organic Botanical Scroll-Reveal */
+.reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-ready.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Staggered Filter/Sort Card Cascade */
+@keyframes cardFilterEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.card-filter-enter {
+  animation: cardFilterEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Location / Quiz Panel Swap */
+@keyframes panelSwapEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-swap-enter {
+  animation: panelSwapEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Cart / Favorites Count Badge Pop */
+@keyframes badgePop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: badgePop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-section::before,
+  .hero-section::after,
+  .card-filter-enter,
+  .panel-swap-enter,
+  .badge-pop {
+    animation: none !important;
+  }
+
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .sim-chart-bar,
+  .sim-chart-area,
+  .sim-chart-line,
+  .sim-chart-co2-area,
+  .sim-chart-co2-curve,
+  .sim-chart-point {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
