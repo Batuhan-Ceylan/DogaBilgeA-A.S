@@ -19,11 +19,11 @@ Proje birbiriyle bağlantılı **3 ayrı sayfadan** oluşuyor:
    - **Başvuru / İletişim Formu:** Rastgele tuşlamaları (`asdfgh`, `test test`, `12345` vb.) reddedip gerçekçi ad-soyad, e-posta ve anlamlı mesaj isteyen doğrulama sistemi.
 
 2. **Ürün Tanıtım Vitrini (`tanitim.html`)**
-   - Eskişehir tesisinde üretilen **9 ürünün** özel hazırlanmış stüdyo görselleriyle (`assets/products/`) sergilenmesi.
+   - Eskişehir tesisinde üretilen **9 ürünün** stüdyo ürün görselleriyle (`assets/products/`) sergilenmesi.
    - Kategori filtreleri (*Doğa Sensörleri*, *STEM & Eğitim*, *Yeşil Enerji*, *Yazılım & Veri*), yakın plan detay modalı, 3 aşamalı üretim hikayesi, 9 satırlık karşılaştırma tablosu ve saha kullanım senaryoları.
 
 3. **Ticari Mağaza (`magaza.html`)**
-   - **12 ürünlük katalog** ile arama, kategori, fiyat, puan, ücretsiz kargo ve eko-sertifika filtreleri.
+   - **12 ürünlük katalog** ve her ürüne özel stüdyo görselleriyle genişletilmiş arama çubuğu, kategori, **Minimum & Maksimum Fiyat** aralığı, puan, ücretsiz kargo ve eko-sertifika filtreleri.
    - Tarayıcıda saklanan (`localStorage`) **Favoriler** ve **Sepet** çekmeceleri, `%15` indirim sağlayan **`DOGA15`** kupon kodu, 1.500 TL üzeri ücretsiz kargo hesabı ve **Kurumsal (B2B) Teklif** paketleri (`48.500 TL + KDV`, `142.000 TL + KDV`, `74.900 TL / Yıl`).
 
 4. **Tüm Sayfalarda Ortak Özellikler**
@@ -40,7 +40,7 @@ doga-egitim-ai-web/
 ├── tanitim.html               # 9 ürünlük görselli tanıtım vitrini ve karşılaştırma
 ├── magaza.html                # 12 ürünlük ticari mağaza, sepet, favoriler ve B2B teklif
 ├── assets/
-│   └── products/              # 9 adet ürün vitrin görseli (1280x800 PNG)
+│   └── products/              # 12 adet stüdyo ürün görseli (1280x800 PNG)
 ├── styles/
 │   ├── custom.css             # Genel tema değişkenleri, tipografi, animasyonlar ve grafik stilleri
 │   ├── tanitim.css            # Tanıtım sayfası vitrin ve tablo stilleri

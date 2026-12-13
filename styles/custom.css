@@ -1450,3 +1450,15 @@ footer a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Enlarged Project Search Group (#projectSearchInput) */
+.project-search-group .input-group-text {
+  border-color: var(--db-border-strong);
+  color: var(--db-emerald);
+}
+
+.project-search-group .form-control {
+  border-color: var(--db-border-strong);
+  min-height: 3.1rem;
+  font-size: 1rem;
+}

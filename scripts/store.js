@@ -517,6 +517,7 @@
     const filterState = {
       category: 'all',
       search: '',
+      minPrice: 0,
       maxPrice: 25000,
       minRating: 0,
       freeShip: false,
@@ -562,6 +563,8 @@
     const ratingButtons = Array.from(document.querySelectorAll('[data-min-rating]'));
     const priceMaxRange = byId('priceMaxRange');
     const priceMaxLabel = byId('priceMaxLabel');
+    const priceMinRange = byId('priceMinRange');
+    const priceMinLabel = byId('priceMinLabel');
     const filterFreeShip = byId('filterFreeShip');
     const filterEcoCert = byId('filterEcoCert');
     const sortSelect = byId('storeSortSelect');
@@ -658,7 +661,7 @@
         if (filterState.category !== 'all' && product.category !== filterState.category) {
           return false;
         }
-        if (product.price > filterState.maxPrice) {
+        if (product.price < filterState.minPrice || product.price > filterState.maxPrice) {
           return false;
         }
         if (product.rating < filterState.minRating) {
@@ -713,6 +716,9 @@
       }
       if (filterState.search.trim()) {
         chips.push({ key: 'search', label: `Arama: "${filterState.search.trim()}"` });
+      }
+      if (filterState.minPrice > 0) {
+        chips.push({ key: 'minPrice', label: `Min: ${formatTL(filterState.minPrice)}` });
       }
       if (filterState.maxPrice < 25000) {
         chips.push({ key: 'maxPrice', label: `Maks: ${formatTL(filterState.maxPrice)}` });
@@ -782,7 +788,7 @@
           return `
             <div class="col-12 col-sm-6 col-xl-4">
               <article class="card store-product-card border-0 shadow-sm rounded-4 h-100 d-flex flex-column overflow-hidden${animClass}"${animStyle}>
-                <div class="store-card-thumb store-accent-${escapeHtml(product.accent)} position-relative p-4 d-flex align-items-center justify-content-center">
+                <div class="store-card-thumb store-card-thumb--photo store-accent-${escapeHtml(product.accent)} position-relative d-flex align-items-center justify-content-center">
                   <div class="position-absolute top-0 start-0 p-2 d-flex flex-wrap gap-1">
                     ${product.badge ? `<span class="badge rounded-pill text-bg-dark bg-opacity-75 store-card-badge">${escapeHtml(product.badge)}</span>` : ''}
                     ${discountPercent > 0 ? `<span class="badge rounded-pill text-bg-danger store-card-badge">-%${discountPercent}</span>` : ''}
@@ -796,7 +802,13 @@
                   >
                     <i class="bi ${isFav ? 'bi-heart-fill text-danger' : 'bi-heart'}" aria-hidden="true"></i>
                   </button>
-                  <i class="bi ${escapeHtml(product.icon)} store-card-icon" aria-hidden="true"></i>
+                  <img
+                    class="store-card-thumb-img"
+                    src="./assets/products/${escapeHtml(product.id)}.png"
+                    alt="${escapeHtml(product.name)}"
+                    loading="${index < 3 ? 'eager' : 'lazy'}"
+                    decoding="async"
+                  >
                   ${
                     product.ecoCert
                       ? '<span class="position-absolute bottom-0 start-0 m-2 badge rounded-pill text-bg-success bg-opacity-90 store-eco-pill"><i class="bi bi-leaf-fill me-1" aria-hidden="true"></i>Eko Sertifika</span>'
@@ -895,8 +907,8 @@
           return `
             <div class="card border rounded-4 p-3 store-fav-item">
               <div class="d-flex align-items-start gap-3">
-                <div class="store-mini-thumb store-accent-${escapeHtml(product.accent)} rounded-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0">
-                  <i class="bi ${escapeHtml(product.icon)} fs-4" aria-hidden="true"></i>
+                <div class="store-mini-thumb store-mini-thumb--photo store-accent-${escapeHtml(product.accent)} rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">
                 </div>
                 <div class="flex-grow-1 min-w-0">
                   <h3 class="h6 fw-bold mb-1 text-truncate">${escapeHtml(product.name)}</h3>
@@ -979,8 +991,8 @@
           return `
             <div class="card border rounded-4 p-3 store-cart-item">
               <div class="d-flex align-items-start gap-3">
-                <div class="store-mini-thumb store-accent-${escapeHtml(product.accent)} rounded-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0">
-                  <i class="bi ${escapeHtml(product.icon)} fs-4" aria-hidden="true"></i>
+                <div class="store-mini-thumb store-mini-thumb--photo store-accent-${escapeHtml(product.accent)} rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">
                 </div>
                 <div class="flex-grow-1 min-w-0">
                   <div class="d-flex justify-content-between align-items-start gap-2">
@@ -1069,6 +1081,12 @@
         btn.setAttribute('aria-pressed', String(isCurrent));
       });
 
+      if (priceMinRange) {
+        priceMinRange.value = String(filterState.minPrice);
+      }
+      if (priceMinLabel) {
+        priceMinLabel.textContent = formatTL(filterState.minPrice);
+      }
       if (priceMaxRange) {
         priceMaxRange.value = String(filterState.maxPrice);
       }
@@ -1092,6 +1110,7 @@
     function resetAllFilters() {
       filterState.category = 'all';
       filterState.search = '';
+      filterState.minPrice = 0;
       filterState.maxPrice = 25000;
       filterState.minRating = 0;
       filterState.freeShip = false;
@@ -1108,8 +1127,8 @@
       activeModalProductId = product.id;
 
       if (modalVisualEl) {
-        modalVisualEl.className = `store-modal-visual store-accent-${product.accent} rounded-4 p-5 text-center d-flex align-items-center justify-content-center`;
-        modalVisualEl.innerHTML = `<i class="bi ${escapeHtml(product.icon)} display-3" aria-hidden="true"></i>`;
+        modalVisualEl.className = `store-modal-visual store-modal-visual--photo store-accent-${product.accent} rounded-4 text-center d-flex align-items-center justify-content-center`;
+        modalVisualEl.innerHTML = `<img class="store-modal-visual-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}">`;
       }
       if (modalCatEl) modalCatEl.textContent = product.categoryLabel;
       if (modalTitleEl) modalTitleEl.textContent = product.name;
@@ -1190,8 +1209,28 @@
     if (priceMaxRange) {
       priceMaxRange.addEventListener('input', () => {
         filterState.maxPrice = Number(priceMaxRange.value) || 25000;
+        if (filterState.maxPrice < filterState.minPrice) {
+          filterState.minPrice = filterState.maxPrice;
+          if (priceMinRange) priceMinRange.value = String(filterState.minPrice);
+          if (priceMinLabel) priceMinLabel.textContent = formatTL(filterState.minPrice);
+        }
         if (priceMaxLabel) {
           priceMaxLabel.textContent = formatTL(filterState.maxPrice);
+        }
+        renderProducts();
+      });
+    }
+
+    if (priceMinRange) {
+      priceMinRange.addEventListener('input', () => {
+        filterState.minPrice = Number(priceMinRange.value) || 0;
+        if (filterState.minPrice > filterState.maxPrice) {
+          filterState.maxPrice = filterState.minPrice;
+          if (priceMaxRange) priceMaxRange.value = String(filterState.maxPrice);
+          if (priceMaxLabel) priceMaxLabel.textContent = formatTL(filterState.maxPrice);
+        }
+        if (priceMinLabel) {
+          priceMinLabel.textContent = formatTL(filterState.minPrice);
         }
         renderProducts();
       });
@@ -1254,6 +1293,7 @@
         const key = chipBtn.getAttribute('data-clear-chip');
         if (key === 'category') filterState.category = 'all';
         if (key === 'search') filterState.search = '';
+        if (key === 'minPrice') filterState.minPrice = 0;
         if (key === 'maxPrice') filterState.maxPrice = 25000;
         if (key === 'minRating') filterState.minRating = 0;
         if (key === 'freeShip') filterState.freeShip = false;

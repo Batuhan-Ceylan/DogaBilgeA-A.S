@@ -162,6 +162,20 @@
   border-bottom: 1px solid var(--db-border);
 }
 
+.showcase-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 20, 15, 0.16) 0%,
+    transparent 35%,
+    rgba(7, 20, 15, 0.22) 100%
+  );
+}
+
 .showcase-img-wrap::after {
   content: '';
   position: absolute;
