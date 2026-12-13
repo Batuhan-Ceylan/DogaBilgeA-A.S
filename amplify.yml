@@ -1,0 +1,15 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - rm -rf dist
+        - mkdir -p dist
+        - cp index.html magaza.html tanitim.html 404.html robots.txt sitemap.xml dist/
+        - cp -r assets styles scripts dist/
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths: []

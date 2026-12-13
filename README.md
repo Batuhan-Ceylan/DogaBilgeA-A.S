@@ -39,6 +39,12 @@ doga-egitim-ai-web/
 ├── index.html                 # Ana sayfa (Simülatör, Projeler, Quiz, Konum, Form)
 ├── tanitim.html               # 9 ürünlük görselli tanıtım vitrini ve karşılaştırma
 ├── magaza.html                # 12 ürünlük ticari mağaza, sepet, favoriler ve B2B teklif
+├── 404.html                   # Markaya özel aydınlık/karanlık uyumlu 404 hata sayfası
+├── amplify.yml                # AWS Amplify Hosting derleme ayarları (dist/ çıktısı)
+├── customHttp.yml             # Güvenlik (HSTS, X-Frame-Options vb.) ve CloudFront önbellek başlıkları
+├── robots.txt                 # Arama motoru tarama izinleri ve sitemap adresi
+├── sitemap.xml                # Ana sayfa, Tanıtım ve Mağaza sayfalarının site haritası
+├── .gitignore                 # Geçici dist/, log ve sistem dosyalarını Git dışında tutar
 ├── assets/
 │   └── products/              # 12 adet stüdyo ürün görseli (1280x800 PNG)
 ├── styles/
@@ -86,6 +92,35 @@ Ardından tarayıcıda şu adrese gidin:
 - Ana Sayfa: `http://localhost:8000/index.html`
 - Tanıtım: `http://localhost:8000/tanitim.html`
 - Mağaza: `http://localhost:8000/magaza.html`
+
+---
+
+## AWS Amplify ile Yayına Alma (Deploy)
+
+Proje, hiçbir Node.js / `npm` derleme adımı gerektirmeden **AWS Amplify Hosting** üzerinde doğrudan yayınlanacak şekilde hazırlanmıştır.
+
+### 1. GitHub Üzerinden Tek Tıkla Yayına Alma
+1. [AWS Amplify Console](https://console.aws.amazon.com/amplify/) ekranını açın ve **Create new app** → **GitHub** seçeneğini seçin.
+2. Repo olarak **`Batuhan-Ceylan/DogaBilgeA-A.S`**, dal (branch) olarak **`main`** dalını seçin.
+3. Amplify, repo kökündeki **`amplify.yml`** dosyasını otomatik olarak algılar. Ek bir ayar değiştirmeden **Next** → **Save and deploy** adımıyla birkaç dakika içinde HTTPS adresinizle yayına alabilirsiniz.
+
+### 2. Amplify Tarafından Otomatik Tanınan Yapılandırma Dosyaları
+- **`amplify.yml`:** Derleme sırasında geçici bir `dist/` klasörü oluşturur; HTML sayfalarını (`index.html`, `tanitim.html`, `magaza.html`, `404.html`, `robots.txt`, `sitemap.xml`) ve klasörleri (`assets/`, `styles/`, `scripts/`) buraya kopyalar. `npm` bağımlılığı olmadığı için derleme hatası yaşanmaz.
+- **`customHttp.yml`:** CloudFront dağıtımına güvenlik ve önbellek başlıklarını otomatik uygular:
+  - Tüm yollar (`**/*`) için `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` ve `Permissions-Policy` güvenlik başlıkları eklenir.
+  - `/assets/**` altındaki 12 ürün görseli, stil ve script dosyaları 1 yıl (`max-age=31536000, immutable`) boyunca hızlı önbelleklenir; `**/*.html` sayfaları ise her ziyarette güncel kalması için `max-age=0, must-revalidate` olarak sunulur.
+
+### 3. İsteğe Bağlı 404 Yönlendirmesi ve Temiz URL Desteği
+- Amplify Console → **Hosting** → **Rewrites and redirects** bölümüne şu kuralı eklerseniz, var olmayan veya iç içe yazılmış adreslerde markalı **`404.html`** sayfası gösterilir:
+  - **Source address:** `/<*>`
+  - **Target address:** `/404.html`
+  - **Type:** `404 (Rewrite)`
+- Site içi tema senkronu ve menü vurguları hem `.html` uzantılı adreslerde (`/magaza.html`, `/tanitim.html`) hem de Amplify temiz URL'lerinde (`/`, `/magaza`, `/tanitim`) sorunsuz çalışır.
+
+### 4. Hosting ve SEO İçin Eklenen Kök Dosyalar
+- **`404.html`:** Yanlış adrese girildiğinde Aydınlık/Karanlık temaya uyumlu, Ana Sayfa, Tanıtım ve Mağaza'ya dönüş butonları sunan Türkçe hata sayfası (iç içe URL'lerde bozulmaması için kök-göreli `/styles/custom.css` kullanır).
+- **`.gitignore`:** Amplify derleme çıktısı olan `dist/` klasörünün ve işletim sistemi/günlük dosyalarının (`Thumbs.db`, `.DS_Store`, `*.log`, `.env*`) Git'e yüklenmesini engeller.
+- **`robots.txt` & `sitemap.xml`:** Arama motorlarının `index.html`, `tanitim.html` ve `magaza.html` sayfalarını doğru şekilde dizine eklemesini sağlar.
 
 ---
 

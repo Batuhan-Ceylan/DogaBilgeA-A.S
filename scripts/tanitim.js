@@ -306,6 +306,17 @@
         safeStorageSet(THEME_STORAGE_KEY, nextTheme);
       });
     }
+
+    window.addEventListener('pageshow', () => {
+      const latest = safeStorageGet(THEME_STORAGE_KEY);
+      applyTheme(latest === 'dark' ? 'dark' : 'light');
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === THEME_STORAGE_KEY && (event.newValue === 'dark' || event.newValue === 'light')) {
+        applyTheme(event.newValue);
+      }
+    });
   }
 
   /* -------------------------------------------------------------------------
@@ -315,6 +326,16 @@
     const navbar = byId('showcaseNavbar');
     const navCollapse = byId('showcaseNavCollapse');
     const backToTopBtn = byId('showcaseBackToTopBtn');
+
+    const normalizedPathname = (window.location && window.location.pathname ? window.location.pathname : '/tanitim')
+      .replace(/\/+$/, '')
+      .replace(/\.html$/i, '') || '/';
+    if (navCollapse && normalizedPathname === '/tanitim') {
+      navCollapse.querySelectorAll('.nav-link[href="./tanitim.html"]').forEach((link) => {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      });
+    }
     const prefersReduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -386,6 +407,31 @@
 
     let activeCategory = 'all';
 
+    const CATEGORY_FALLBACK_ICONS = {
+      sensor: 'bi-soundwave',
+      egitim: 'bi-mortarboard-fill',
+      enerji: 'bi-sun-fill',
+      yazilim: 'bi-cloud-check-fill'
+    };
+
+    function bindShowcaseImageFallbacks() {
+      gridEl.querySelectorAll('img.showcase-img').forEach((img) => {
+        img.onerror = () => {
+          if (img.dataset.fallbackApplied === 'true') return;
+          img.dataset.fallbackApplied = 'true';
+          const iconClass = img.getAttribute('data-fallback-icon') || 'bi-box-seam';
+          img.classList.add('d-none');
+          const parent = img.parentElement;
+          if (parent && !parent.querySelector('.showcase-img-fallback')) {
+            const fallback = document.createElement('div');
+            fallback.className = 'showcase-img-fallback d-flex align-items-center justify-content-center w-100 h-100 text-emeraldGlow';
+            fallback.innerHTML = `<i class="bi ${escapeHtml(iconClass)} display-3" aria-hidden="true"></i>`;
+            parent.appendChild(fallback);
+          }
+        };
+      });
+    }
+
     function renderGrid(animateCards = true) {
       const items =
         activeCategory === 'all'
@@ -415,7 +461,9 @@
                   <img
                     src="${escapeHtml(item.image)}"
                     alt="${escapeHtml(item.alt)}"
+                    data-fallback-icon="${escapeHtml(CATEGORY_FALLBACK_ICONS[item.category] || 'bi-box-seam')}"
                     loading="${loadingAttr}"
+                    decoding="async"
                     class="showcase-img w-100 h-100 d-block"
                   >
                   <div class="showcase-img-badges position-absolute top-0 start-0 p-3 d-flex align-items-center gap-2">
@@ -472,6 +520,7 @@
           `;
         })
         .join('');
+      bindShowcaseImageFallbacks();
     }
 
     function openShowcaseModal(productId) {
@@ -479,6 +528,23 @@
       if (!item || !modalEl) return;
 
       if (modalImgEl) {
+        modalImgEl.classList.remove('d-none');
+        const oldFallback = modalImgEl.parentElement
+          ? modalImgEl.parentElement.querySelector('.showcase-img-fallback')
+          : null;
+        if (oldFallback) oldFallback.remove();
+
+        modalImgEl.onerror = () => {
+          modalImgEl.classList.add('d-none');
+          const parent = modalImgEl.parentElement;
+          if (parent && !parent.querySelector('.showcase-img-fallback')) {
+            const iconClass = CATEGORY_FALLBACK_ICONS[item.category] || 'bi-box-seam';
+            const fallback = document.createElement('div');
+            fallback.className = 'showcase-img-fallback d-flex align-items-center justify-content-center p-5 text-emeraldGlow';
+            fallback.innerHTML = `<i class="bi ${escapeHtml(iconClass)} display-3" aria-hidden="true"></i>`;
+            parent.appendChild(fallback);
+          }
+        };
         modalImgEl.setAttribute('src', item.image);
         modalImgEl.setAttribute('alt', item.alt);
       }

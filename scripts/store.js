@@ -457,6 +457,17 @@
         safeStorageSet(THEME_STORAGE_KEY, nextTheme);
       });
     }
+
+    window.addEventListener('pageshow', () => {
+      const latest = safeStorageGet(THEME_STORAGE_KEY);
+      applyTheme(latest === 'dark' ? 'dark' : 'light');
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === THEME_STORAGE_KEY && (event.newValue === 'dark' || event.newValue === 'light')) {
+        applyTheme(event.newValue);
+      }
+    });
   }
 
   function smoothScrollToElement(targetEl) {
@@ -482,6 +493,16 @@
    * ---------------------------------------------------------------------- */
   function initStoreScrollAndNav() {
     const backToTopBtn = byId('storeBackToTopBtn');
+    const navCollapse = byId('storeNavCollapse');
+
+    const normalizedPathname = (window.location && window.location.pathname ? window.location.pathname : '/magaza')
+      .replace(/\/+$/, '')
+      .replace(/\.html$/i, '') || '/';
+    if (navCollapse && normalizedPathname === '/magaza') {
+      navCollapse.querySelectorAll('.nav-link[href="#storeCatalog"]').forEach((link) => {
+        link.classList.add('active');
+      });
+    }
 
     document.addEventListener('click', (event) => {
       const anchor = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
@@ -545,6 +566,29 @@
     let activeCoupon = safeStorageGet(COUPON_STORAGE_KEY) === COUPON_CODE ? COUPON_CODE : '';
     let activeModalProductId = null;
     let checkoutContext = { mode: 'cart', quotePackage: '', quotePrice: '' };
+
+    function bindImageFallbacks(container, iconSizeClass) {
+      if (!container) return;
+      container.querySelectorAll('img[data-fallback-icon]').forEach((img) => {
+        img.onerror = () => {
+          if (img.dataset.fallbackApplied === 'true') return;
+          img.dataset.fallbackApplied = 'true';
+          const iconClass = img.getAttribute('data-fallback-icon') || 'bi-box-seam';
+          const parent = img.parentElement;
+          if (parent) {
+            parent.classList.remove(
+              'store-card-thumb--photo',
+              'store-modal-visual--photo',
+              'store-mini-thumb--photo'
+            );
+          }
+          const icon = document.createElement('i');
+          icon.className = `bi ${iconClass} ${iconSizeClass}`;
+          icon.setAttribute('aria-hidden', 'true');
+          img.replaceWith(icon);
+        };
+      });
+    }
 
     function triggerAnimationClass(el, className) {
       if (!el) return;
@@ -806,6 +850,7 @@
                     class="store-card-thumb-img"
                     src="./assets/products/${escapeHtml(product.id)}.png"
                     alt="${escapeHtml(product.name)}"
+                    data-fallback-icon="${escapeHtml(product.icon)}"
                     loading="${index < 3 ? 'eager' : 'lazy'}"
                     decoding="async"
                   >
@@ -880,6 +925,7 @@
           `;
         })
         .join('');
+      bindImageFallbacks(productGrid, 'store-card-icon');
     }
 
     /* ----- Favorites Rendering ----- */
@@ -908,7 +954,7 @@
             <div class="card border rounded-4 p-3 store-fav-item">
               <div class="d-flex align-items-start gap-3">
                 <div class="store-mini-thumb store-mini-thumb--photo store-accent-${escapeHtml(product.accent)} rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
-                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">
+                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" data-fallback-icon="${escapeHtml(product.icon)}" loading="lazy" decoding="async">
                 </div>
                 <div class="flex-grow-1 min-w-0">
                   <h3 class="h6 fw-bold mb-1 text-truncate">${escapeHtml(product.name)}</h3>
@@ -927,6 +973,7 @@
           `;
         })
         .join('');
+      bindImageFallbacks(favItemsList, 'fs-4');
     }
 
     function toggleFavorite(productId) {
@@ -992,7 +1039,7 @@
             <div class="card border rounded-4 p-3 store-cart-item">
               <div class="d-flex align-items-start gap-3">
                 <div class="store-mini-thumb store-mini-thumb--photo store-accent-${escapeHtml(product.accent)} rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
-                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">
+                  <img class="store-mini-thumb-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" data-fallback-icon="${escapeHtml(product.icon)}" loading="lazy" decoding="async">
                 </div>
                 <div class="flex-grow-1 min-w-0">
                   <div class="d-flex justify-content-between align-items-start gap-2">
@@ -1021,6 +1068,7 @@
           `;
         })
         .join('');
+      bindImageFallbacks(cartItemsList, 'fs-4');
     }
 
     function addToCart(productId, qtyToAdd = 1) {
@@ -1128,7 +1176,8 @@
 
       if (modalVisualEl) {
         modalVisualEl.className = `store-modal-visual store-modal-visual--photo store-accent-${product.accent} rounded-4 text-center d-flex align-items-center justify-content-center`;
-        modalVisualEl.innerHTML = `<img class="store-modal-visual-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}">`;
+        modalVisualEl.innerHTML = `<img class="store-modal-visual-img" src="./assets/products/${escapeHtml(product.id)}.png" alt="${escapeHtml(product.name)}" data-fallback-icon="${escapeHtml(product.icon)}">`;
+        bindImageFallbacks(modalVisualEl, 'display-3');
       }
       if (modalCatEl) modalCatEl.textContent = product.categoryLabel;
       if (modalTitleEl) modalTitleEl.textContent = product.name;

@@ -281,6 +281,19 @@
         safeStorageSet(THEME_STORAGE_KEY, nextTheme);
       });
     }
+
+    window.addEventListener('pageshow', () => {
+      const latest = safeStorageGet(THEME_STORAGE_KEY);
+      if (latest === 'dark' || latest === 'light') {
+        applyTheme(latest);
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === THEME_STORAGE_KEY && (event.newValue === 'dark' || event.newValue === 'light')) {
+        applyTheme(event.newValue);
+      }
+    });
   }
 
   /* -------------------------------------------------------------------------
@@ -292,6 +305,16 @@
       ? Array.from(navbarCollapse.querySelectorAll('.nav-link[href^="#"]'))
       : [];
     const backToTopBtn = byId('backToTopBtn');
+
+    // Normalize clean Amplify URLs (e.g. "/" or "/index") for consistent nav state
+    const normalizedPathname = (window.location && window.location.pathname ? window.location.pathname : '/')
+      .replace(/\/+$/, '')
+      .replace(/\.html$/i, '') || '/';
+    if (navbarCollapse && (normalizedPathname === '/' || normalizedPathname === '/index')) {
+      navbarCollapse.querySelectorAll('.nav-link[href="./index.html"]').forEach((link) => {
+        link.classList.add('active');
+      });
+    }
 
     // Smooth scrolling for all in-page anchor links
     document.addEventListener('click', (event) => {
